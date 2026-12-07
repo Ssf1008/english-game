@@ -7,70 +7,64 @@
 <title>英语冒险岛</title>
 <style>
 :root{
-  --ink:#24304a; --muted:#6d7b95; --blue:#3d6bff; --blue2:#6d8cff;
-  --mint:#12a37a; --paper:#fff; --bg:#eef3ff; --line:#e4eaf6;
-  --yellow:#ffc857; --soft:#f4f7ff; --bad:#e26b7a; --good:#128a68;
+  --ink:#24304a; --muted:#6d7b95; --blue:#3d6bff;
+  --bg:#eef3ff; --line:#e4eaf6; --good:#128a68; --bad:#e26b7a;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{
-  font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
-  color:var(--ink);
-  background:linear-gradient(180deg,#dce7ff 0,#f7f9ff 280px);
-}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#dce7ff 0,#f7f9ff 280px)}
 button,input{font:inherit}
 button{cursor:pointer;border:0;touch-action:manipulation}
 button:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 .app{max-width:520px;margin:0 auto;padding:14px 14px 36px;min-height:100vh}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
-.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#4d74ff,#8a78f5);color:#fff;font-size:22px}
-.pills{display:flex;gap:6px}
-.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 10px;font-size:13px;font-weight:800}
-.hero{background:linear-gradient(135deg,#3f6dff,#7a6aee);color:#fff;border-radius:24px;padding:20px 18px 18px;box-shadow:0 12px 28px rgba(61,90,180,.22)}
-.hero h1{margin:0 0 8px;font-size:28px;line-height:1.25}
+.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#4d74ff,#8a78f5);color:#fff;font-size:22px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:12px;font-weight:800}
+.hero{background:linear-gradient(135deg,#3f6dff,#7a6aee);color:#fff;border-radius:24px;padding:20px 18px;box-shadow:0 12px 28px rgba(61,90,180,.22)}
+.hero h1{margin:0 0 8px;font-size:26px;line-height:1.3}
 .hero p{margin:0;line-height:1.65;color:#f3f5ff}
-.card,.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
 .stack{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.choice{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;width:100%;color:var(--ink)}
-.choice b{display:block;font-size:17px}
-.choice small{color:var(--muted);line-height:1.45}
+.choice,.mode{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;width:100%;color:var(--ink)}
+.choice b,.mode b{display:block;font-size:16px}
+.choice small,.mode small{color:var(--muted);line-height:1.4}
 .choice .go{margin-left:auto;color:var(--blue);font-weight:900}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mode{align-items:flex-start;min-height:112px;flex-direction:column;gap:4px}
+.mode .emoji{font-size:26px;line-height:1}
 .mark{font-size:12px;font-weight:800;color:#8a5a00;background:#fff3cc;border-radius:999px;padding:2px 8px;margin-left:6px}
 .btn{min-height:52px;padding:12px 16px;border-radius:16px;font-weight:900;background:#eef2ff;color:#3c57c9;width:100%}
 .btn.primary{background:linear-gradient(135deg,#3d6bff,#7466ee);color:#fff}
-.btn.green{background:#e5f8f1;color:#0e7c5a}
 .btn.ghost{background:transparent;color:#5c6d8e;min-height:42px}
 .btn:disabled{opacity:.45}
 .row{display:flex;gap:8px}
 .row .btn{flex:1}
-.back{background:#eef2ff;color:#3c57c9;border-radius:12px;padding:8px 12px;font-weight:800}
+.back{background:#eef2ff;color:#3c57c9;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:800}
 h2{margin:0;font-size:22px}
 .sub{color:var(--muted);margin:6px 0 0;line-height:1.5}
 .bar{height:10px;background:#e7edf8;border-radius:99px;overflow:hidden;margin-top:10px}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,#3d6bff,#37c59a);width:0}
-.word{font-size:44px;font-weight:900;letter-spacing:.3px;text-align:center;line-height:1.15;word-break:break-word}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#3d6bff,#37c59a)}
+.pic{font-size:64px;text-align:center;line-height:1.2;min-height:72px}
+.word{font-size:42px;font-weight:900;text-align:center;line-height:1.15;word-break:break-word}
 .zh{font-size:22px;text-align:center;margin-top:8px}
-.speak{width:74px;height:74px;border-radius:50%;margin:14px auto;display:grid;place-items:center;font-size:32px;background:#eef3ff}
+.speak{width:74px;height:74px;border-radius:50%;margin:12px auto;display:grid;place-items:center;font-size:32px;background:#eef3ff}
 .feedback{min-height:28px;text-align:center;font-weight:900;margin:8px 0}
 .feedback.good{color:var(--good)}
 .feedback.bad{color:var(--bad)}
-.opt{min-height:58px;border-radius:16px;background:#f4f7ff;font-size:18px;font-weight:800;color:var(--ink);border:2px solid transparent}
-.opt.good{background:#e5f8f1;border-color:#35bd8b}
+.opt,.tile{min-height:64px;border-radius:16px;background:#f4f7ff;font-size:18px;font-weight:900;color:var(--ink);border:2px solid transparent}
+.opt.good,.tile.done{background:#e5f8f1;border-color:#35bd8b}
 .opt.bad{background:#fff0f2;border-color:#f0a0ab}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{min-height:72px;border-radius:16px;background:#f4f7ff;font-size:18px;font-weight:900;color:var(--ink);border:2px solid transparent}
 .tile.on{border-color:#6d86f5;background:#eaf0ff}
-.tile.done{background:#e5f8f1;border-color:#9adfc6;color:#0e7c5a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:52px;margin:8px 0}
-.slot{min-width:36px;height:46px;padding:0 8px;border:2px dashed #c5d0ea;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px}
+.slot{min-width:34px;height:46px;padding:0 8px;border:2px dashed #c5d0ea;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:18px}
 .slot.on{border-style:solid;background:#eef2ff}
 .letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .letter{width:46px;height:46px;border-radius:12px;background:#eef2ff;font-weight:900;font-size:20px}
 .letter.used{opacity:.3}
 .note{background:#fff8e8;border-radius:14px;padding:12px;color:#6d5420;line-height:1.6;font-size:14px}
-.progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
 .hide{display:none}
 footer{color:#91a0b8;font-size:12px;line-height:1.6;text-align:center;margin-top:18px}
 </style>
@@ -79,592 +73,650 @@ footer{color:#91a0b8;font-size:12px;line-height:1.6;text-align:center;margin-top
 <div class="app">
   <header class="top">
     <div class="brand"><div class="logo">🏝️</div><div>英语冒险岛</div></div>
-    <div class="pills"><div class="pill">🪙 <span id="coins">0</span></div><div class="pill">今天 <span id="today">0</span></div></div>
+    <div class="pills">
+      <div class="pill">🪙 <span id="coins">0</span></div>
+      <div class="pill">🔥 <span id="streak">0</span></div>
+      <div class="pill">今天 <span id="today">0</span></div>
+    </div>
   </header>
   <main id="main"></main>
-  <footer>进度保存在这台手机的这个浏览器里。换手机或清除数据前，请先导出备份。</footer>
+  <footer>进度只在这台手机的这个浏览器里。清空或换设备前，先在「给家长」里导出。</footer>
 </div>
 <script src="words.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const main = $("#main");
 const KEY = "english-adventure-v2";
+const EMOJI = {
+  hello:"👋", hi:"👋", i:"🙋", my:"🎒", your:"👉", book:"📚", school:"🏫", pen:"🖊️", pencil:"✏️",
+  bag:"🎒", schoolbag:"🎒", ruler:"📏", eraser:"🧼", apple:"🍎", cat:"🐱", dog:"🐶", bird:"🐦",
+  fish:"🐟", milk:"🥛", water:"💧", rice:"🍚", bread:"🍞", cake:"🎂", egg:"🥚", banana:"🍌",
+  sun:"☀️", moon:"🌙", star:"⭐", tree:"🌳", flower:"🌸", rain:"🌧️", snow:"❄️", car:"🚗",
+  bus:"🚌", bike:"🚲", train:"🚆", plane:"✈️", ship:"🚢", house:"🏠", home:"🏠", bed:"🛏️",
+  chair:"🪑", door:"🚪", ball:"⚽", football:"⚽", basketball:"🏀", music:"🎵", song:"🎵",
+  family:"👨‍👩‍👧", dad:"👨", mum:"👩", mother:"👩", father:"👨", baby:"👶", friend:"🤝",
+  red:"🔴", blue:"🔵", green:"🟢", yellow:"🟡", black:"⚫", pink:"🩷", orange:"🟠",
+  one:"1️⃣", two:"2️⃣", three:"3️⃣", cat:"🐱", tiger:"🐯", panda:"🐼", monkey:"🐵", lion:"🦁",
+  elephant:"🐘", bear:"🐻", zebra:"🦓", pig:"🐷", cow:"🐄", sheep:"🐑", hat:"🎩", shoe:"👟",
+  clock:"⏰", cake:"🎂", gift:"🎁", present:"🎁", heart:"❤️", eye:"👁️", hand:"✋",
+  food:"🍽️", noodle:"🍜", noodles:"🍜", juice:"🧃", tea:"🍵", doctor:"🩺", teacher:"👩‍🏫",
+  happy:"😊", sad:"😢", angry:"😠", cry:"😭", laugh:"😄", ill:"🤒", medicine:"💊"
+};
+const SKIP_NOUN = new Set("i,you,he,she,we,they,me,my,your,his,her,our,it,a,an,the,hello,hi,goodbye,bye,yes,no,ok,please,thanks,thank,good,nice,happy,sad,angry,big,small,long,short,hot,cold,new,old,red,blue,green,yellow,black,white,pink,orange,brown,purple,ill,one,two,three,four,five,six,seven,eight,nine,ten,what,where,who,how,this,that,have,has,do,go,come,like,play,look,see,say,cry,laugh,love,am,is,are,be,and,or,to,of,in,on,at,up,down,ms,mr,miss".split(","));
+const COLOR_WORD = new Set(["red","blue","green","yellow","black","white","pink","orange","brown","purple","grey","gray"]);
+const FEEL_WORD = {happy:"我很开心。",sad:"我很难过。",angry:"我很生气。",ill:"我生病了。"};
+const FEEL_Q = {happy:"你开心吗？",sad:"你难过吗？",angry:"你生气吗？",ill:"你生病了吗？"};
+const PLURAL = new Set(["noodles","shoes","socks","grapes","chips","trousers","glasses","scissors","clothes","shorts","people","oats","fries"]);
+const UNCOUNT = new Set(["milk","water","rice","bread","music","rain","snow","food","juice","tea","medicine","fire","grass","paper","cotton","wheat","air","silk","gold","sugar","oil","soup","chocolate","cola","plastic","metal","money","rubbish","homework","life","nature","friendship","magic","health","luck","space","wind","candy","hair","meat","beef","chicken","fruit"]);
+const TIME_WORD = new Set("morning,afternoon,evening,night,noon,today,tomorrow,yesterday,monday,tuesday,wednesday,thursday,friday,saturday,sunday,spring,summer,autumn,winter,january,february,march,april,may,june,july,august,september,october,november,december".split(","));
+const SUBJECT = new Set(["english","maths","math","science","art","chinese","history","pe"]);
+const VERB = new Set("stand,sit,open,close,point,read,listen,write,meet,help,sing,know,find,guess,pack,want,count,make,draw,move,dance,touch,hear,smell,talk,eat,stop,ask,answer,swim,learn,watch,study,grow,tell,need,visit,teach,jump,hope,lose,keep,remember,fail,give,try,wash,feed,feel,enjoy,turn,happen,wait,join,live,wear,walk,cross,bring,shout,shake,practise,practice,shine,win,dig,sleep,choose,throw,recycle,buy,hurry,drink,complete,sell,drive,celebrate,pay,ride,mean,become,pull,save,protect,solve,steal,climb,spend,smile,peel,debate,explore,fold,speak,splash,act,worry,paint,share,think,cough,break,run,put,cooking,back,past,matter,could,would,should,can,might,must".split(","));
+const ADJ = new Set("great,hungry,many,far,better,full,enough,just,any,also,again,never,always,quite,both,each,next,most,another,everything,everybody,everyone,someone,anything,everywhere,together,here,there,now,not,too,from,for,but,out,them,him,into,over,off,than,away,across,later,because,all,first,second,third,left,lot,half,age,welcome,weather,middle".split(","));
 
-function todayStr(){
-  const d = new Date();
-  return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
-}
-function freshState(){
-  return {coins:0, known:{}, skipped:{}, showSpell:false, last:null, today:{date:todayStr(), n:0}};
-}
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function freshState(){ return {coins:0,streak:0,known:{},skipped:{},last:null,today:{date:todayStr(),n:0}}; }
 function load(){
-  let s;
-  try { s = JSON.parse(localStorage.getItem(KEY)) || freshState(); }
-  catch(e){ s = freshState(); }
-  s.known = s.known || {};
-  s.skipped = s.skipped || {};
-  if (!s.today || s.today.date !== todayStr()) s.today = {date:todayStr(), n:0};
+  let s; try{ s=JSON.parse(localStorage.getItem(KEY))||freshState(); }catch(e){ s=freshState(); }
+  s.known=s.known||{}; s.skipped=s.skipped||{}; s.streak=s.streak||0;
+  if(!s.today||s.today.date!==todayStr()) s.today={date:todayStr(),n:0};
   return s;
 }
-let state = load();
-function save(){
-  localStorage.setItem(KEY, JSON.stringify(state));
-  paintStats();
-}
+let state=load();
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); paintStats(); }
 function paintStats(){
-  $("#coins").textContent = state.coins || 0;
-  $("#today").textContent = state.today.n || 0;
+  $("#coins").textContent=state.coins||0;
+  $("#streak").textContent=state.streak||0;
+  $("#today").textContent=state.today.n||0;
 }
-function books(){ return (window.WORD_BOOKS || []); }
-function findBook(id){ return books().find(b => b.id === id); }
-function findUnit(book, id){ return book && book.units.find(u => u.id === id); }
-function wkey(bid, uid, en){ return bid + "|" + uid + "|" + en.toLowerCase(); }
-function stat(bid, uid, en){ return state.known[wkey(bid, uid, en)] || {ok:0, bad:0, seen:0}; }
-function knownCount(book, unit){
-  return unit.words.filter(w => stat(book.id, unit.id, w.en).ok >= 1).length;
+function books(){ return window.WORD_BOOKS||[]; }
+function findBook(id){ return books().find(b=>b.id===id); }
+function findUnit(book,id){ return book&&book.units.find(u=>u.id===id); }
+function wkey(bid,uid,en){ return bid+"|"+uid+"|"+en.toLowerCase(); }
+function stat(bid,uid,en){ return state.known[wkey(bid,uid,en)]||{ok:0,bad:0,seen:0}; }
+function knownCount(book,unit){ return unit.words.filter(w=>stat(book.id,unit.id,w.en).ok>=1).length; }
+function wrongWords(book,unit){
+  const list=[];
+  const scan=(b,u)=>u.words.forEach(w=>{ const s=stat(b.id,u.id,w.en); if(s.bad>s.ok) list.push(tagWord(b,u,w)); });
+  if(book&&unit) scan(book,unit);
+  else books().forEach(b=>b.units.forEach(u=>scan(b,u)));
+  return list;
 }
-function esc(s){
-  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+function emoji(en){ return EMOJI[String(en||"").toLowerCase()]||""; }
+function canSpell(en){ return /^[A-Za-z]+$/.test(en)&&en.length>=2&&en.length<=8; }
+function shortZh(zh){ return String(zh||"").split(/[，,；;（(]/)[0].replace(/[。．.\s]+$/,"")||"这个"; }
+function nounOk(zh){
+  const s=shortZh(zh);
+  if(!s||/[………]/.test(String(zh))) return false;
+  if(/^(给|去|把|让|使|用)/.test(s)) return false;
+  return true;
 }
-function shuffle(a){
-  const b = a.slice();
-  for (let i = b.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [b[i], b[j]] = [b[j], b[i]];
-  }
-  return b;
+function makeSentence(parts, zh){ return {parts:parts, answer:parts.join(" "), zh:zh}; }
+function capWord(p){ return p.charAt(0).toUpperCase()+p.slice(1); }
+function art(word){ return /^[aeiou]/i.test(word)?"an":"a"; }
+function isNoun(w){
+  const en=String(w.en||""), k=en.toLowerCase();
+  if(!/^[A-Za-z]+$/.test(en)||en.length<3||/ly$/.test(k)) return false;
+  if(SKIP_NOUN.has(k)||VERB.has(k)||ADJ.has(k)||COLOR_WORD.has(k)||FEEL_WORD[k]||PLURAL.has(k)||UNCOUNT.has(k)||TIME_WORD.has(k)||SUBJECT.has(k)) return false;
+  if(!nounOk(w.zh)) return false;
+  const z=shortZh(w.zh);
+  return !!z&&z.length<=8&&!/地$|的$/.test(z);
 }
+function unitSentences(unit){
+  const words=(unit&&unit.words)||[];
+  const has=new Set(words.map(w=>String(w.en||"").toLowerCase()));
+  const out=[], seen=new Set();
+  const add=item=>{ if(!item||seen.has(item.answer)) return; seen.add(item.answer); out.push(item); };
+  const owns=[];
+  if(has.has("my")) owns.push(["my","我的"]);
+  if(has.has("your")) owns.push(["your","你的"]);
+  words.forEach(w=>{
+    const raw=String(w.en||"").trim().replace(/[.!?]+$/,"");
+    const bits=raw.split(/\s+/).filter(Boolean);
+    if(bits.length<2||bits.length>6||bits.some(p=>!/^[A-Za-z']+$/.test(p))) return;
+    const parts=bits.map((p,i)=>i===0?capWord(p):p);
+    parts[parts.length-1]+=".";
+    add(makeSentence(parts, w.zh));
+  });
+  words.forEach(w=>{
+    const k=String(w.en||"").toLowerCase();
+    if(!/^[A-Za-z]+$/.test(k)) return;
+    const z=shortZh(w.zh);
+    if(COLOR_WORD.has(k)){
+      add(makeSentence(["It","is",k+"."],"它是"+z+"。"));
+      add(makeSentence(["I","like",k+"."],"我喜欢"+z+"。"));
+      return;
+    }
+    if(FEEL_WORD[k]){
+      add(makeSentence(["I","am",k+"."], FEEL_WORD[k]));
+      add(makeSentence(["Are","you",k+"?"], FEEL_Q[k]));
+      return;
+    }
+    if(TIME_WORD.has(k)){
+      const show=/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)$/.test(k)?capWord(k):k;
+      add(makeSentence(["It","is",show+"."],"现在是"+z+"。"));
+      return;
+    }
+    if(SUBJECT.has(k)){
+      const show=k==="pe"?"PE":capWord(k);
+      add(makeSentence(["I","like",show+"."],"我喜欢"+z+"。"));
+      add(makeSentence(["This","is",show+"."],"这是"+z+"。"));
+      return;
+    }
+    if(PLURAL.has(k)){
+      add(makeSentence(["These","are",k+"."],"这些是"+z+"。"));
+      add(makeSentence(["I","like",k+"."],"我喜欢"+z+"。"));
+      add(makeSentence(["Look","at","the",k+"."],"看看这些"+z+"。"));
+      return;
+    }
+    if(UNCOUNT.has(k)){
+      if(!nounOk(w.zh)) return;
+      add(makeSentence(["This","is",k+"."],"这是"+z+"。"));
+      add(makeSentence(["I","like",k+"."],"我喜欢"+z+"。"));
+      add(makeSentence(["Look","at","the",k+"."],"看看这个"+z+"。"));
+      return;
+    }
+    if(!isNoun(w)) return;
+    const a=art(k);
+    add(makeSentence(["This","is",a,k+"."],"这是"+z+"。"));
+    add(makeSentence(["It","is",a,k+"."],"它是"+z+"。"));
+    add(makeSentence(["I","see",a,k+"."],"我看见"+z+"。"));
+    add(makeSentence(["I","have",a,k+"."],"我有"+z+"。"));
+    add(makeSentence(["Look","at","the",k+"."],"看看这个"+z+"。"));
+    owns.forEach(p=>add(makeSentence(["This","is",p[0],k+"."],"这是"+p[1]+z+"。")));
+  });
+  return out;
+}
+function tagWord(book,unit,w){ return {en:w.en,zh:w.zh,bookId:book.id,unitId:unit.id}; }
 function speak(text){
-  if (!window.speechSynthesis) return;
-  const go = () => {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = 0.78;
-    const vs = window.speechSynthesis.getVoices();
-    const v = vs.find(x => x.lang === "en-US") || vs.find(x => (x.lang || "").startsWith("en"));
-    if (v) u.voice = v;
-    window.speechSynthesis.speak(u);
-  };
-  go();
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US"; u.rate=0.78;
+  const vs=window.speechSynthesis.getVoices();
+  const v=vs.find(x=>x.lang==="en-US")||vs.find(x=>(x.lang||"").startsWith("en"));
+  if(v) u.voice=v;
+  window.speechSynthesis.speak(u);
 }
 let audioCtx;
 function ding(ok){
   try{
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    audioCtx = audioCtx || new Ctx();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = "sine";
-    o.frequency.value = ok ? 740 : 220;
-    g.gain.value = 0.04;
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start();
-    if (ok) o.frequency.linearRampToValueAtTime(1180, audioCtx.currentTime + 0.12);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
-    o.stop(audioCtx.currentTime + 0.24);
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx) return;
+    audioCtx=audioCtx||new Ctx();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="sine"; o.frequency.value=ok?740:220; g.gain.value=0.04;
+    o.connect(g); g.connect(audioCtx.destination); o.start();
+    if(ok) o.frequency.linearRampToValueAtTime(1180, audioCtx.currentTime+0.12);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.22);
+    o.stop(audioCtx.currentTime+0.24);
   }catch(e){}
 }
-function markOk(bid, uid, en){
-  const k = wkey(bid, uid, en);
-  const s = state.known[k] || {ok:0, bad:0, seen:0};
-  const first = s.ok < 1;
-  s.ok += 1;
-  state.known[k] = s;
-  delete state.skipped[k];
-  if (first){
-    state.coins += 2;
-    state.today.n += 1;
-  } else {
-    state.coins += 1;
-  }
-  save();
-  return first;
-}
-function markBad(bid, uid, en){
-  const k = wkey(bid, uid, en);
-  const s = state.known[k] || {ok:0, bad:0, seen:0};
-  s.bad += 1;
-  state.known[k] = s;
+function ids(w){ return {bid:w.bookId||session.book.id, uid:w.unitId||session.unit.id}; }
+function markOk(w){
+  const {bid,uid}=ids(w), k=wkey(bid,uid,w.en);
+  const s=state.known[k]||{ok:0,bad:0,seen:0};
+  const first=s.ok<1; s.ok+=1; state.known[k]=s;
+  state.streak=(state.streak||0)+1;
+  state.coins+=first?2:1;
+  if(state.streak%5===0) state.coins+=3;
+  if(first) state.today.n+=1;
   save();
 }
-function markSeen(bid, uid, en){
-  const k = wkey(bid, uid, en);
-  const s = state.known[k] || {ok:0, bad:0, seen:0};
-  s.seen += 1;
-  state.known[k] = s;
-  save();
+function markBad(w){
+  const {bid,uid}=ids(w), k=wkey(bid,uid,w.en);
+  const s=state.known[k]||{ok:0,bad:0,seen:0};
+  s.bad+=1; state.known[k]=s; state.streak=0; save();
+}
+function markSeen(w){
+  const {bid,uid}=ids(w), k=wkey(bid,uid,w.en);
+  const s=state.known[k]||{ok:0,bad:0,seen:0};
+  s.seen+=1; state.known[k]=s; save();
+}
+function render(html){ main.innerHTML=html; window.scrollTo(0,0); }
+function pool(){
+  const all=[];
+  books().forEach(b=>b.units.forEach(u=>u.words.forEach(w=>all.push(tagWord(b,u,w)))));
+  return all;
+}
+function options(word, field){
+  const others=shuffle(pool().filter(w=>w[field]!==word[field]&&w.en!==word.en)).slice(0,3);
+  return shuffle([word,...others]);
+}
+function pickSet(book,unit,n,spellOnly){
+  let words=unit.words.filter(w=>!spellOnly||canSpell(w.en));
+  const fresh=words.filter(w=>stat(book.id,unit.id,w.en).ok<1);
+  const src=fresh.length?fresh:words;
+  return src.slice(0,Math.min(n,src.length)).map(w=>tagWord(book,unit,w));
 }
 
-let session = null;
-
-function makeBatch(book, unit, only){
-  if (only && only.length) return only.slice();
-  const review = [];
-  const fresh = [];
-  unit.words.forEach(w => {
-    const s = stat(book.id, unit.id, w.en);
-    const skipped = state.skipped[wkey(book.id, unit.id, w.en)];
-    if (skipped) return;
-    if (s.bad > s.ok) review.push(w);
-    else if (s.ok < 1) fresh.push(w);
-  });
-  const batch = review.slice(0, 2);
-  fresh.forEach(w => {
-    if (batch.length >= 4) return;
-    if (!batch.some(x => x.en === w.en)) batch.push(w);
-  });
-  if (!batch.length) return shuffle(unit.words).slice(0, Math.min(4, unit.words.length));
-  return batch;
-}
-
-function render(html){ main.innerHTML = html; window.scrollTo(0, 0); }
+let session=null;
 
 function home(){
-  session = null;
-  const last = state.last && findBook(state.last.book);
-  const lastUnit = last && findUnit(last, state.last.unit);
-  let cont = "";
-  if (last && lastUnit){
-    const done = knownCount(last, lastUnit);
-    cont = `<button class="choice" id="continue"><div><b>继续 ${esc(last.name)}</b><small>${esc(lastUnit.name)} · 已认识 ${done} / ${lastUnit.words.length}</small></div><span class="go">玩</span></button>`;
-  }
-  const wrongN = Object.keys(state.known).filter(k => state.known[k].bad > state.known[k].ok).length;
+  session=null;
+  const last=state.last&&findBook(state.last.book);
+  const lastUnit=last&&findUnit(last,state.last.unit);
+  const cont=last&&lastUnit?`<button class="choice" id="continue"><div><b>继续 ${esc(last.name)}</b><small>${esc(lastUnit.name)} · 已认识 ${knownCount(last,lastUnit)} / ${lastUnit.words.length}</small></div><span class="go">玩</span></button>`:"";
+  const wrongN=wrongWords().length;
   render(`
-    <section class="hero">
-      <h1>每次只学 4 个词</h1>
-      <p>先听一听，再选意思，最后配对。认错了没关系，这个词会再出现。</p>
-    </section>
+    <section class="hero"><h1>选一个玩法，不只是认单词</h1><p>可以看图听读、选意思、听音、配对、拼写，也可以做整单元测试。认错的词会单独再练。</p></section>
     <div class="stack">
       <button class="btn primary" id="startEasy">从三年级上册开始</button>
       ${cont}
-      <button class="choice" id="pickBook"><div><b>选课本和单元</b><small>三年级上册到六年级上册</small></div><span class="go">选</span></button>
-      <button class="choice" id="reviewWrong"><div><b>再练没认准的词</b><small>${wrongN ? "有 " + wrongN + " 个想再见面" : "现在没有，去玩一关就会有"}</small></div><span class="go">练</span></button>
-      <button class="btn ghost" id="parent">给家长：备份进度</button>
+      <button class="choice" id="pickBook"><div><b>选课本和单元</b><small>进去之后再选玩法</small></div><span class="go">选</span></button>
+      <button class="choice" id="mix"><div><b>全部单元</b><small>把学过的册打乱，混合复习 8 个词</small></div><span class="go">练</span></button>
+      <button class="choice" id="wrong"><div><b>错题回收站</b><small>${wrongN?wrongN+" 个词还没认准":"还没有错过的词"}</small></div><span class="go">练</span></button>
+      <button class="choice" id="sentence"><div><b>句子城堡</b><small>用最近打开的单元来排，每轮换一批</small></div><span class="go">排</span></button>
+      <button class="btn ghost" id="parent">给家长：备份或清空进度</button>
     </div>`);
-  $("#startEasy").onclick = () => openBook("3a");
-  const c = $("#continue");
-  if (c) c.onclick = () => openUnit(state.last.book, state.last.unit);
-  $("#pickBook").onclick = showBooks;
-  $("#reviewWrong").onclick = startWrong;
-  $("#parent").onclick = showParent;
+  $("#startEasy").onclick=()=>openBook("3a");
+  const c=$("#continue"); if(c) c.onclick=()=>openUnit(state.last.book,state.last.unit);
+  $("#pickBook").onclick=showBooks;
+  $("#mix").onclick=startMix;
+  $("#wrong").onclick=()=>startWrong(null,null);
+  $("#sentence").onclick=()=>startSentences();
+  $("#parent").onclick=showParent;
 }
-
 function showBooks(){
-  const html = books().map(b => {
-    const total = b.units.reduce((n,u) => n + u.words.length, 0);
-    const done = b.units.reduce((n,u) => n + knownCount(b, u), 0);
-    const tag = b.advise ? `<span class="mark">${esc(b.advise)}</span>` : "";
+  const html=books().map(b=>{
+    const total=b.units.reduce((n,u)=>n+u.words.length,0);
+    const done=b.units.reduce((n,u)=>n+knownCount(b,u),0);
+    const tag=b.advise?`<span class="mark">${esc(b.advise)}</span>`:"";
     return `<button class="choice" data-id="${esc(b.id)}"><div><b>${esc(b.name)}${tag}</b><small>已认识 ${done} / ${total}</small></div><span class="go">进入</span></button>`;
   }).join("");
-  render(`<div class="row" style="margin-bottom:12px"><button class="back" id="back">← 返回</button></div><h2>选一册书</h2><p class="sub">他还不认识 my、you 的话，从三年级上册 Welcome 开始，不必先上六年级。</p><div class="stack">${html}</div>`);
-  $("#back").onclick = home;
-  main.querySelectorAll("[data-id]").forEach(btn => btn.onclick = () => openBook(btn.dataset.id));
+  render(`<div class="row" style="margin-bottom:12px"><button class="back" id="back">← 返回</button></div><h2>选一册书</h2><p class="sub">基础不稳就从三年级上册开始，不必先打开六年级。</p><div class="stack">${html}</div>`);
+  $("#back").onclick=home;
+  main.querySelectorAll("[data-id]").forEach(btn=>btn.onclick=()=>openBook(btn.dataset.id));
 }
-
 function openBook(id){
-  const book = findBook(id);
-  if (!book) return home();
-  const html = book.units.map(u => {
-    const done = knownCount(book, u);
-    const pct = Math.round(done / u.words.length * 100);
+  const book=findBook(id); if(!book) return home();
+  const html=book.units.map(u=>{
+    const done=knownCount(book,u), pct=Math.round(done/u.words.length*100);
     return `<button class="choice" data-uid="${esc(u.id)}"><div style="flex:1"><b>${esc(u.name)}</b><small>${done} / ${u.words.length} 已认识</small><div class="bar"><span style="width:${pct}%"></span></div></div></button>`;
   }).join("");
-  render(`<div class="row" style="margin-bottom:12px"><button class="back" id="back">← 课本</button></div><h2>${esc(book.name)}</h2><p class="sub">点一个单元。每次出来 4 个词，认会了再来下一批。</p><div class="stack">${html}</div>`);
-  $("#back").onclick = showBooks;
-  main.querySelectorAll("[data-uid]").forEach(btn => btn.onclick = () => openUnit(id, btn.dataset.uid));
+  render(`<div class="row" style="margin-bottom:12px"><button class="back" id="back">← 课本</button></div><h2>${esc(book.name)}</h2><p class="sub">点进单元后，可以选择学习、认读、听音、配对、拼写或测试。</p><div class="stack">${html}</div>`);
+  $("#back").onclick=showBooks;
+  main.querySelectorAll("[data-uid]").forEach(btn=>btn.onclick=()=>openUnit(id,btn.dataset.uid));
 }
-
-function openUnit(bid, uid){
-  const book = findBook(bid), unit = findUnit(book, uid);
-  if (!unit) return home();
-  state.last = {book: bid, unit: uid};
-  save();
-  const done = knownCount(book, unit);
+function openUnit(bid,uid){
+  const book=findBook(bid), unit=findUnit(book,uid);
+  if(!unit) return home();
+  state.last={book:bid,unit:uid}; save();
+  const done=knownCount(book,unit);
+  const wrongN=wrongWords(book,unit).length;
+  const modes=[
+    ["learn","🌱","单词学习","看图片、听发音、看中文"],
+    ["read","🎯","单词认读","看英文，选中文"],
+    ["hear","👂","听音辨词","听发音，选单词"],
+    ["match","🧩","配对乐园","英文和中文配对"],
+    ["spell","🔤","单词拼写","看中文，拼出英文"],
+    ["sentence","🏰","句子城堡","每轮 10 句，排完可以换新的"],
+    ["test","📝","单元测试","认读、听音、拼写混在一起"],
+    ["wrong","🔁","错题复习", wrongN?`这个单元还有 ${wrongN} 个`:"这个单元还没有错词"]
+  ];
   render(`
     <div class="row" style="margin-bottom:12px"><button class="back" id="back">← 单元</button></div>
-    <section class="panel">
-      <h2>${esc(unit.name)}</h2>
-      <p class="sub">${esc(book.name)} · ${unit.words.length} 个词</p>
-      <div class="progress-label"><span>已认识</span><b>${done} / ${unit.words.length}</b></div>
-      <div class="bar"><span style="width:${Math.round(done/unit.words.length*100)}%"></span></div>
-      <div class="stack">
-        <button class="btn primary" id="play">开始今天的 4 个</button>
-        <button class="btn" id="replay">这单元再玩一组</button>
-        <label class="sub" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="spell" ${state.showSpell?"checked":""}> 加上拼写。认会单词后再开，一开始可以不拼。</label>
-      </div>
-    </section>`);
-  $("#back").onclick = () => openBook(bid);
-  $("#spell").onchange = (e) => { state.showSpell = e.target.checked; save(); };
-  $("#play").onclick = () => begin(book, unit, null);
-  $("#replay").onclick = () => begin(book, unit, shuffle(unit.words).slice(0, Math.min(4, unit.words.length)));
+    <h2>${esc(unit.name)}</h2>
+    <p class="sub">${esc(book.name)} · 已认识 ${done} / ${unit.words.length}</p>
+    <div class="bar"><span style="width:${Math.round(done/unit.words.length*100)}%"></span></div>
+    <div class="modes">${modes.map(m=>`<button class="mode" data-mode="${m[0]}"><span class="emoji">${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small></button>`).join("")}</div>`);
+  $("#back").onclick=()=>openBook(bid);
+  main.querySelectorAll("[data-mode]").forEach(btn=>btn.onclick=()=>startMode(book,unit,btn.dataset.mode));
 }
-
-function begin(book, unit, fixed){
-  const words = makeBatch(book, unit, fixed);
-  session = {book, unit, words, batch: words.slice(), index:0, mode:"intro", retry:[], picked:null, built:"", used:[]};
-  showIntro();
-}
-function showIntro(){
-  const {book, unit, words} = session;
-  const list = words.map(w => `<b>${esc(w.en)}</b>`).join("、");
-  render(`
-    <div class="row" style="margin-bottom:12px"><button class="back" id="back">← 返回</button></div>
-    <section class="panel">
-      <h2>今天这 ${words.length} 个</h2>
-      <p class="sub">${esc(book.name)} · ${esc(unit.name)}</p>
-      <p class="word" style="font-size:22px;margin-top:16px">${list}</p>
-      <p class="sub">先听一遍，知道意思，再去选。听的时候可以跟着读。</p>
-      <div class="stack">
-        <button class="btn primary" id="listen">先听一听</button>
-        <button class="btn" id="quiz">我已经会了，直接选</button>
-        <button class="btn ghost" id="skip">这 4 个先换掉</button>
-      </div>
-    </section>`);
-  $("#back").onclick = () => openUnit(book.id, unit.id);
-  $("#listen").onclick = () => { session.index = 0; session.mode = "listen"; showListen(); };
-  $("#quiz").onclick = () => { session.index = 0; session.mode = "quiz"; showQuiz(); };
-  $("#skip").onclick = skipBatch;
-}
-function skipBatch(){
-  const {book, unit, words} = session;
-  words.forEach(w => { state.skipped[wkey(book.id, unit.id, w.en)] = 1; });
-  const left = unit.words.filter(w => stat(book.id, unit.id, w.en).ok < 1 && !state.skipped[wkey(book.id, unit.id, w.en)]);
-  if (!left.length){
-    unit.words.forEach(w => {
-      if (stat(book.id, unit.id, w.en).ok < 1) delete state.skipped[wkey(book.id, unit.id, w.en)];
-    });
+function startMode(book,unit,mode){
+  if(mode==="sentence") return startSentences(book,unit);
+  if(mode==="wrong") return startWrong(book,unit);
+  if(mode==="test") return startTest(book,unit);
+  let words=pickSet(book,unit,mode==="match"?4:mode==="spell"?5:8,mode==="spell");
+  if(mode!=="learn") words=shuffle(words);
+  if(!words.length){
+    render(`<section class="panel"><h2>这个玩法暂时没有合适的词</h2><button class="btn primary" id="back">返回玩法</button></section>`);
+    $("#back").onclick=()=>openUnit(book.id,unit.id); return;
   }
-  save();
-  begin(book, unit, null);
+  session={book,unit,mode,words,index:0,score:0,total:words.length,locked:false,picked:null,built:"",scope:"unit"};
+  showCurrent();
 }
-function showListen(){
-  const w = session.words[session.index];
-  if (!w) return afterListen();
-  const {book, unit} = session;
-  markSeen(book.id, unit.id, w.en);
-  render(`
-    <p class="sub" style="text-align:center">听一听 ${session.index+1} / ${session.words.length}</p>
+function currentWord(){
+  if(session.mode==="test"){
+    const q=session.questions[session.index];
+    return q?q.word:null;
+  }
+  return session.words[session.index]||null;
+}
+function showCurrent(){
+  const map={learn:showLearn,read:showRead,hear:showHear,spell:showSpell,match:showMatch};
+  (map[session.mode]||showLearn)();
+}
+function headBack(){
+  const label=session&&session.scope==="unit"?"← 玩法":"← 返回";
+  return `<div class="row" style="margin-bottom:12px"><button type="button" class="back" id="leave">${label}</button></div>`;
+}
+function goBack(){
+  if(session&&session.timer){ clearTimeout(session.timer); session.timer=0; }
+  const book=session&&session.book, unit=session&&session.unit;
+  if(session&&session.scope==="unit"&&book&&book.id&&unit&&unit.id){ openUnit(book.id, unit.id); return; }
+  home();
+}
+function bindLeave(){
+  const el=$("#leave");
+  if(el) el.onclick=function(ev){ ev.preventDefault(); goBack(); };
+}
+function showLearn(){
+  const w=currentWord();
+  if(!w) return finish("这组单词看完了", null, null);
+  markSeen(w);
+  const pic=emoji(w.en);
+  render(`${headBack()}
+    <p class="sub" style="text-align:center">单词学习 ${session.index+1} / ${session.words.length}</p>
     <section class="panel">
+      <div class="pic">${pic||"🔊"}</div>
       <div class="word">${esc(w.en)}</div>
-      <button class="speak" id="say" aria-label="听发音">🔊</button>
+      <button class="speak" id="say">🔊</button>
       <div class="zh">${esc(w.zh)}</div>
-      <p class="sub" style="text-align:center">先听，再跟着读两遍，然后说出中文。</p>
-      <button class="btn primary" id="next">${session.index + 1 >= session.words.length ? "听完了，去选一选" : "下一个"}</button>
+      <p class="sub" style="text-align:center">先听，再跟着读两遍，最后用中文说出来。</p>
+      <button class="btn primary" id="next">${session.index+1>=session.words.length?"学完了":"下一个"}</button>
     </section>`);
-  $("#say").onclick = () => speak(w.en);
+  bindLeave();
+  $("#say").onclick=()=>speak(w.en);
   speak(w.en);
-  $("#next").onclick = () => {
-    session.index += 1;
-    if (session.index >= session.words.length){ session.index = 0; showQuiz(); }
-    else showListen();
-  };
+  $("#next").onclick=()=>{ session.index+=1; showLearn(); };
 }
-function afterListen(){ session.index = 0; showQuiz(); }
-
-function poolFor(book){
-  const all = [];
-  book.units.forEach(u => u.words.forEach(w => all.push(w)));
-  return all;
-}
-function showQuiz(){
-  const w = session.words[session.index];
-  if (!w) return quizDone();
-  const {book} = session;
-  let distract = poolFor(book).filter(x => x.zh !== w.zh);
-  distract = shuffle(distract).slice(0, 3);
-  const opts = shuffle([w, ...distract]);
-  session.mode = "quiz";
-  session.locked = false;
-  render(`
-    <p class="sub" style="text-align:center">选一选 ${session.index+1} / ${session.words.length}</p>
+function showRead(){
+  const w=currentWord();
+  if(!w) return finish(session.mode==="test"?"单元测试完成":"认读完成", session.score, session.total||session.words.length);
+  const opts=options(w,"zh");
+  session.locked=false;
+  const title=session.mode==="test"?`单元测试 ${session.index+1} / ${session.questions.length}`:`单词认读 ${session.index+1} / ${session.words.length}`;
+  render(`${headBack()}<p class="sub" style="text-align:center">${title}</p>
     <section class="panel">
       <div class="word">${esc(w.en)}</div>
       <button class="speak" id="say">🔊</button>
       <p class="sub" style="text-align:center">它是什么意思？</p>
-      <div class="grid" id="opts">${opts.map((o,i) => `<button class="opt" data-i="${i}">${esc(o.zh)}</button>`).join("")}</div>
+      <div class="grid">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.zh)}</button>`).join("")}</div>
       <div class="feedback" id="fb"></div>
       <button class="btn primary" id="next" disabled>下一题</button>
     </section>`);
-  $("#say").onclick = () => speak(w.en);
+  bindLeave();
+  $("#say").onclick=()=>speak(w.en);
   speak(w.en);
-  const buttons = [...main.querySelectorAll(".opt")];
-  buttons.forEach((btn,i) => btn.onclick = () => answerQuiz(btn, opts[i], w, buttons));
-  $("#next").onclick = () => { session.index += 1; showQuiz(); };
+  const buttons=[...main.querySelectorAll(".opt")];
+  buttons.forEach((btn,i)=>btn.onclick=()=>answerChoice(btn,opts[i],w,buttons,"zh"));
+  $("#next").onclick=nextQuestion;
 }
-function answerQuiz(btn, chosen, word, buttons){
-  if (session.locked) return;
-  session.locked = true;
-  const {book, unit} = session;
-  const bid = word.bookId || book.id;
-  const uid = word.unitId || unit.id;
-  const ok = chosen.en === word.en;
-  const fb = $("#fb");
-  if (ok){
-    btn.classList.add("good");
-    const first = markOk(bid, uid, word.en);
-    fb.className = "feedback good";
-    fb.textContent = first ? "认出来了！这个词算学会。" : "又对了。";
-    ding(true);
-  } else {
-    btn.classList.add("bad");
-    buttons.forEach(b => { if (b.textContent === word.zh) b.classList.add("good"); });
-    markBad(bid, uid, word.en);
-    if (!session.retry.some(x => x.en === word.en)) session.retry.push(word);
-    fb.className = "feedback bad";
-    fb.textContent = "再看一次：" + word.zh;
-    ding(false);
-    speak(word.en);
-  }
-  const next = $("#next");
-  next.disabled = false;
-  next.textContent = session.index + 1 >= session.words.length ? "看结果" : "下一题";
-}
-function quizDone(){
-  const retry = session.retry.slice();
-  const {book, unit, words} = session;
-  const missed = new Set(retry.map(w => (w.bookId || book.id) + w.en.toLowerCase()));
-  const right = words.length - missed.size;
-  const backLabel = session.review ? "回首页" : "回到这个单元";
-  render(`
+function showHear(){
+  const w=currentWord();
+  if(!w) return finish("听音完成", session.score, session.total||session.words.length);
+  const opts=options(w,"en");
+  session.locked=false;
+  const title=session.mode==="test"?`单元测试 ${session.index+1} / ${session.questions.length}`:`听音辨词 ${session.index+1} / ${session.words.length}`;
+  render(`${headBack()}<p class="sub" style="text-align:center">${title}</p>
     <section class="panel">
-      <h2>${retry.length ? "这轮选完了" : "这轮全认对了"}</h2>
-      <p class="sub">${words.length} 个里，认对了 ${Math.max(0, right)} 个。${retry.length ? "没认准的，马上再出现一次。" : (session.review ? "这几个认对了。" : "可以去配对了。")}</p>
-      <div class="stack">
-        ${retry.length ? `<button class="btn primary" id="again">再练没选对的</button>` : ""}
-        ${session.review ? "" : `<button class="btn ${retry.length ? "" : "primary"}" id="match">去配对</button>`}
-        <button class="btn ${retry.length || !session.review ? "ghost" : "primary"}" id="back">${backLabel}</button>
-      </div>
+      <div class="pic">👂</div>
+      <button class="speak" id="say">🔊</button>
+      <p class="sub" style="text-align:center">听一听，选出这个单词</p>
+      <div class="grid">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.en)}</button>`).join("")}</div>
+      <div class="feedback" id="fb"></div>
+      <button class="btn primary" id="next" disabled>下一题</button>
     </section>`);
-  const again = $("#again");
-  if (again) again.onclick = () => {
-    session.words = retry;
-    session.retry = [];
-    session.index = 0;
-    showQuiz();
-  };
-  const matchBtn = $("#match");
-  if (matchBtn) matchBtn.onclick = () => { session.index = 0; showMatch(); };
-  $("#back").onclick = () => session.review ? home() : openUnit(book.id, unit.id);
+  bindLeave();
+  $("#say").onclick=()=>speak(w.en);
+  speak(w.en);
+  const buttons=[...main.querySelectorAll(".opt")];
+  buttons.forEach((btn,i)=>btn.onclick=()=>answerChoice(btn,opts[i],w,buttons,"en"));
+  $("#next").onclick=nextQuestion;
+}
+function answerChoice(btn,chosen,word,buttons,field){
+  if(session.locked) return;
+  session.locked=true;
+  const ok=chosen.en===word.en;
+  const fb=$("#fb");
+  if(ok){
+    btn.classList.add("good"); markOk(word); session.score=(session.score||0)+1;
+    fb.className="feedback good"; fb.textContent="对了"; ding(true);
+  }else{
+    btn.classList.add("bad");
+    buttons.forEach(b=>{ if(b.textContent===word[field]) b.classList.add("good"); });
+    markBad(word);
+    fb.className="feedback bad"; fb.textContent=field==="zh"?("意思是 "+word.zh):("这个词是 "+word.en); ding(false); speak(word.en);
+  }
+  const next=$("#next"); next.disabled=false;
+  const last=session.mode==="test"?session.index+1>=session.questions.length:session.index+1>=session.words.length;
+  next.textContent=last?"看结果":"下一题";
+}
+function nextQuestion(){
+  session.index+=1;
+  if(session.mode==="test") return showTest();
+  showCurrent();
 }
 function showMatch(){
-  const words = (session.batch || session.words).slice(0, 4);
-  session.words = words;
-  session.picked = null;
-  const tiles = shuffle([
-    ...words.map(w => ({en:w.en, text:w.en, zh:w.zh})),
-    ...words.map(w => ({en:w.en, text:w.zh, zh:w.zh}))
-  ]);
-  render(`
-    <p class="sub" style="text-align:center">点英文，再点它的中文</p>
-    <section class="panel">
-      <div class="grid" id="tiles">${tiles.map((t,i) => `<button class="tile" data-i="${i}">${esc(t.text)}</button>`).join("")}</div>
-      <div class="feedback" id="fb"></div>
-      <button class="btn ghost" id="leave">先回去</button>
-    </section>`);
-  const buttons = [...main.querySelectorAll(".tile")];
-  buttons.forEach((btn,i) => btn.onclick = () => pickTile(btn, tiles[i], buttons));
-  $("#leave").onclick = () => openUnit(session.book.id, session.unit.id);
+  const words=session.words.slice(0,4);
+  session.words=words; session.picked=null; session.left=words.length*2;
+  const tiles=shuffle([...words.map(w=>({word:w,text:w.en,side:"en"})),...words.map(w=>({word:w,text:w.zh,side:"zh"}))]);
+  render(`${headBack()}<p class="sub" style="text-align:center">先点英文，再点中文</p>
+    <section class="panel"><div class="grid">${tiles.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.text)}</button>`).join("")}</div><div class="feedback" id="fb"></div></section>`);
+  bindLeave();
+  const buttons=[...main.querySelectorAll(".tile")];
+  buttons.forEach((btn,i)=>btn.onclick=()=>pickTile(btn,tiles[i]));
 }
-function pickTile(btn, tile, buttons){
-  if (btn.classList.contains("done")) return;
-  if (!session.picked){
-    buttons.forEach(b => b.classList.remove("on"));
-    btn.classList.add("on");
-    session.picked = {btn, tile};
-    if (tile.text === tile.en) speak(tile.en);
-    return;
-  }
-  if (session.picked.btn === btn){
-    btn.classList.remove("on");
-    session.picked = null;
-    return;
-  }
-  const a = session.picked;
-  const same = a.tile.en === tile.en && a.tile.text !== tile.text;
-  const fb = $("#fb");
-  if (same){
-    a.btn.classList.remove("on");
-    a.btn.classList.add("done");
-    btn.classList.add("done");
-    markOk(session.book.id, session.unit.id, tile.en);
-    fb.className = "feedback good";
-    fb.textContent = "配对成功";
-    ding(true);
-    session.picked = null;
-    if (buttons.every(b => b.classList.contains("done"))) matchDone();
-  } else {
-    a.btn.classList.remove("on");
-    markBad(session.book.id, session.unit.id, a.tile.en);
-    fb.className = "feedback bad";
-    fb.textContent = "不是这一对，再试一次";
-    ding(false);
-    session.picked = null;
+function pickTile(btn,tile){
+  if(btn.classList.contains("done")) return;
+  if(!session.picked){ btn.classList.add("on"); session.picked={btn,tile}; if(tile.side==="en") speak(tile.word.en); return; }
+  if(session.picked.btn===btn){ btn.classList.remove("on"); session.picked=null; return; }
+  const a=session.picked; const fb=$("#fb");
+  const ok=a.tile.word.en===tile.word.en&&a.tile.side!==tile.side;
+  if(ok){
+    a.btn.classList.remove("on"); a.btn.classList.add("done"); btn.classList.add("done");
+    markOk(tile.word); session.score+=1; session.left-=2; session.picked=null;
+    fb.className="feedback good"; fb.textContent="配对成功"; ding(true);
+    if(session.left<=0) finish("配对完成", session.words.length, session.words.length);
+  }else{
+    a.btn.classList.remove("on"); markBad(a.tile.word); session.picked=null;
+    fb.className="feedback bad"; fb.textContent="不是这一对"; ding(false);
   }
 }
-function matchDone(){
-  const {book, unit} = session;
-  const spellable = state.showSpell && session.words.some(w => canSpell(w.en));
-  render(`
-    <section class="panel">
-      <h2>这 4 个配完了</h2>
-      <p class="sub">可以再来 4 个，也可以停在这里。每天停下来，也算完成。</p>
-      <div class="stack">
-        <button class="btn primary" id="more">再来 4 个</button>
-        ${spellable ? `<button class="btn" id="spell">拼一拼会认的词</button>` : ""}
-        <button class="btn ghost" id="back">回到单元</button>
-      </div>
-    </section>`);
-  $("#more").onclick = () => begin(book, unit, null);
-  $("#back").onclick = () => openUnit(book.id, unit.id);
-  const sp = $("#spell");
-  if (sp) sp.onclick = () => {
-    session.spellList = session.words.filter(w => canSpell(w.en));
-    session.index = 0;
-    session.built = "";
-    session.used = [];
-    showSpell();
-  };
-}
-function canSpell(en){ return /^[A-Za-z]+$/.test(en) && en.length >= 2 && en.length <= 8; }
 function showSpell(){
-  const w = session.spellList[session.index];
-  if (!w){
-    render(`<section class="panel"><h2>拼写结束</h2><p class="sub">拼不出也没关系，先把样子看熟。</p><button class="btn primary" id="back">回到单元</button></section>`);
-    $("#back").onclick = () => openUnit(session.book.id, session.unit.id);
-    return;
-  }
-  session.built = "";
-  const letters = shuffle(w.en.toLowerCase().split(""));
-  render(`
-    <p class="sub" style="text-align:center">拼一拼 ${session.index+1} / ${session.spellList.length}</p>
+  const w=currentWord();
+  if(!w) return finish("拼写完成", session.score, session.total||session.words.length);
+  session.built=""; session.spellWord=w;
+  const letters=shuffle(w.en.toLowerCase().split(""));
+  const title=session.mode==="test"?`单元测试 ${session.index+1} / ${session.questions.length}`:`单词拼写 ${session.index+1} / ${session.words.length}`;
+  render(`${headBack()}<p class="sub" style="text-align:center">${title}</p>
     <section class="panel">
+      <div class="pic">${emoji(w.en)||"🔤"}</div>
       <div class="zh">${esc(w.zh)}</div>
       <button class="speak" id="say">🔊</button>
-      <div class="slots" id="slots">${w.en.split("").map(() => `<div class="slot"></div>`).join("")}</div>
-      <div class="letters" id="letters">${letters.map((ch,i) => `<button class="letter" data-i="${i}">${esc(ch)}</button>`).join("")}</div>
+      <div class="slots">${w.en.split("").map(()=>`<div class="slot"></div>`).join("")}</div>
+      <div class="letters">${letters.map((ch,i)=>`<button class="letter" data-i="${i}">${esc(ch)}</button>`).join("")}</div>
       <div class="feedback" id="fb"></div>
-      <div class="row">
-        <button class="btn" id="reset">重拼</button>
-        <button class="btn primary" id="check">看一看</button>
-      </div>
+      <div class="row"><button class="btn" id="reset">重拼</button><button class="btn primary" id="check">看一看</button></div>
     </section>`);
-  $("#say").onclick = () => speak(w.en);
-  main.querySelectorAll(".letter").forEach(btn => btn.onclick = () => {
-    if (btn.classList.contains("used") || session.built.length >= w.en.length) return;
-    btn.classList.add("used");
-    session.built += btn.textContent;
-    paintSlots(w.en);
+  bindLeave();
+  $("#say").onclick=()=>speak(w.en);
+  main.querySelectorAll(".letter").forEach(btn=>btn.onclick=()=>{
+    if(btn.classList.contains("used")||session.built.length>=w.en.length) return;
+    btn.classList.add("used"); session.built+=btn.textContent; paintSlots();
   });
-  $("#reset").onclick = () => showSpell();
-  $("#check").onclick = () => {
-    const fb = $("#fb");
-    if (session.built.toLowerCase() === w.en.toLowerCase()){
-      fb.className = "feedback good";
-      fb.textContent = "拼对了";
-      ding(true);
-      markOk(session.book.id, session.unit.id, w.en);
-      setTimeout(() => { session.index += 1; showSpell(); }, 700);
-    } else {
-      fb.className = "feedback bad";
-      fb.textContent = "正确是 " + w.en + "，看一眼再过";
-      ding(false);
-      speak(w.en);
-      $("#check").textContent = "下一个";
-      $("#check").onclick = () => { session.index += 1; showSpell(); };
-    }
-  };
+  $("#reset").onclick=()=>showSpell();
+  $("#check").onclick=()=>checkSpell();
 }
-function paintSlots(en){
-  const slots = [...main.querySelectorAll(".slot")];
-  slots.forEach((slot,i) => {
-    slot.textContent = (session.built[i] || "").toUpperCase();
-    slot.classList.toggle("on", i < session.built.length);
+function paintSlots(){
+  [...main.querySelectorAll(".slot")].forEach((slot,i)=>{
+    slot.textContent=(session.built[i]||"").toUpperCase();
+    slot.classList.toggle("on", i<session.built.length);
   });
 }
-
-function startWrong(){
-  const items = [];
-  books().forEach(b => b.units.forEach(u => u.words.forEach(w => {
-    const s = stat(b.id, u.id, w.en);
-    if (s.bad > s.ok) items.push({book:b, unit:u, word:w});
-  })));
-  if (!items.length){
-    render(`<section class="panel"><h2>还没有要再练的词</h2><p class="sub">先去选一选。选错的词会来到这里。</p><button class="btn primary" id="back">回首页</button></section>`);
-    $("#back").onclick = home;
+function checkSpell(){
+  const w=session.spellWord, fb=$("#fb");
+  if(session.built.toLowerCase()===w.en.toLowerCase()){
+    fb.className="feedback good"; fb.textContent="拼对了"; ding(true); markOk(w); session.score=(session.score||0)+1;
+    setTimeout(()=>{ session.index+=1; session.mode==="test"?showTest():showSpell(); },600);
+  }else{
+    fb.className="feedback bad"; fb.textContent="正确是 "+w.en; ding(false); markBad(w); speak(w.en);
+    $("#check").textContent="下一题";
+    $("#check").onclick=()=>{ session.index+=1; session.mode==="test"?showTest():showSpell(); };
+  }
+}
+function startTest(book,unit){
+  const base=shuffle(unit.words).slice(0,Math.min(8,unit.words.length)).map(w=>tagWord(book,unit,w));
+  const questions=base.map((w,i)=>{
+    let type=i%2?"hear":"read";
+    if(i%4===3&&canSpell(w.en)) type="spell";
+    return {word:w,type};
+  });
+  session={book,unit,mode:"test",questions,words:[],index:0,score:0,locked:false,built:"",scope:"unit"};
+  showTest();
+}
+function showTest(){
+  const q=session.questions[session.index];
+  if(!q) return finish("单元测试完成", session.score, session.questions.length);
+  session.words=[q.word];
+  session.q=q;
+  if(q.type==="hear") showHear();
+  else if(q.type==="spell") showSpell();
+  else showRead();
+}
+function startMix(){
+  const words=shuffle(pool()).slice(0,8);
+  const questions=words.map((w,i)=>({word:w,type:i%2?"hear":"read"}));
+  const book=findBook(words[0].bookId), unit=findUnit(book,words[0].unitId);
+  session={book,unit,mode:"test",questions,words:[],index:0,score:0,locked:false,built:"",scope:"all"};
+  showTest();
+}
+function startWrong(book,unit){
+  const words=shuffle(wrongWords(book,unit)).slice(0,8);
+  const back=()=>book?openUnit(book.id,unit.id):home();
+  if(!words.length){
+    render(`<section class="panel"><h2>还没有要再练的词</h2><p class="sub">先去认读或听音。选错的词会来到这里。</p><button class="btn primary" id="back">返回</button></section>`);
+    $("#back").onclick=back; return;
+  }
+  session={book:book||findBook(words[0].bookId),unit:unit||findUnit(findBook(words[0].bookId),words[0].unitId),mode:"read",words,index:0,score:0,locked:false,scope:book?"unit":"wrong"};
+  showRead();
+}
+function startSentences(book,unit,replay){
+  let scope="unit";
+  if(!book||!book.id||!unit||!unit.id){
+    scope="home";
+    const last=state.last&&findBook(state.last.book);
+    book=last||null;
+    unit=last&&findUnit(last,state.last.unit);
+  }
+  if(!book||!unit){
+    render(`<div class="row" style="margin-bottom:12px"><button type="button" class="back" id="leave">← 返回</button></div>
+      <section class="panel"><h2>先选一个单元</h2><p class="sub">句子会用那个单元里的词。每一轮大约 10 句，排完可以再换一批。</p>
+      <button class="btn primary" id="pick">去选课本</button></section>`);
+    $("#leave").onclick=home;
+    $("#pick").onclick=showBooks;
     return;
   }
-  const pick = shuffle(items).slice(0, 4);
-  const book = pick[0].book, unit = pick[0].unit;
-  session = {
-    book, unit,
-    words: pick.map(x => ({en:x.word.en, zh:x.word.zh, bookId:x.book.id, unitId:x.unit.id})),
-    index:0, mode:"quiz", retry:[], picked:null, built:"", review:true
-  };
-  showQuiz();
+  const all=unitSentences(unit);
+  const sameUnit=!!(session&&session.mode==="sentence"&&session.book&&session.unit&&session.book.id===book.id&&session.unit.id===unit.id);
+  const prev=sameUnit?session.played||[]:[];
+  const prevScope=replay&&sameUnit?session.scope:null;
+  const done=new Set(prev);
+  let rest=all.filter(s=>!done.has(s.answer));
+  if(!rest.length) rest=all.slice();
+  const batch=shuffle(rest).slice(0, rest.length<=12?rest.length:10);
+  const played=prev.concat(batch.map(s=>s.answer));
+  const more=new Set(played).size<all.length;
+  session={book,unit,mode:"sentence",words:batch,index:0,score:0,picked:[],scope:prevScope||scope,played:more?played:[],more,pool:all.length};
+  if(!all.length){
+    render(`${headBack()}<section class="panel"><h2>这个单元还排不出句子</h2>
+      <p class="sub">${esc(book.name)} · ${esc(unit.name)} 里大多是单个词，没有词组，也没有适合说「这是……」的实物。</p>
+      <button type="button" class="btn primary" id="back">返回玩法</button></section>`);
+    bindLeave();
+    $("#back").onclick=goBack;
+    return;
+  }
+  showSentence();
 }
-
-function showParent(){
-  render(`
-    <div class="row" style="margin-bottom:12px"><button class="back" id="back">← 返回</button></div>
+function showSentence(){
+  if(!session||session.mode!=="sentence") return;
+  const s=session.words[session.index];
+  if(!s) return finish("句子城堡通过了", session.score, session.words.length);
+  session.picked=[];
+  const parts=shuffle(s.parts.slice());
+  const poolNote=session.pool>session.words.length?` · 本单元共 ${session.pool} 句`:"";
+  render(`${headBack()}<p class="sub" style="text-align:center">${esc(session.book.name)} · ${esc(session.unit.name)} · 句子 ${session.index+1} / ${session.words.length}${poolNote}</p>
     <section class="panel">
-      <h2>给家长</h2>
-      <div class="note">他现在基础词还不稳，建议从三年级上册 Welcome 开始，每次就 4 个。先听、再选、再配对。拼写默认关着，等他看见单词能说出意思，再勾上。不要一上来默写。</div>
-      <p class="sub">进度只在这台设备的这个浏览器里。导出一份，换浏览器或清缓存后可以导回来。</p>
+      <div class="zh">${esc(s.zh)}</div>
+      <p class="sub" style="text-align:center">按顺序点单词。这些词来自这个单元。</p>
+      <div class="slots" id="built"></div>
+      <div class="letters" id="bank">${parts.map((p,i)=>`<button type="button" class="letter" data-i="${i}" style="width:auto;padding:0 12px">${esc(p)}</button>`).join("")}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="row"><button type="button" class="btn" id="reset">重排</button><button type="button" class="btn primary" id="check">看一看</button></div>
+    </section>`);
+  bindLeave();
+  main.querySelectorAll("#bank .letter").forEach(btn=>btn.onclick=()=>{
+    if(btn.disabled) return; btn.disabled=true; btn.classList.add("used");
+    session.picked.push(btn.textContent);
+    $("#built").innerHTML=session.picked.map(x=>`<span class="slot on">${esc(x)}</span>`).join("");
+  });
+  $("#reset").onclick=()=>showSentence();
+  $("#check").onclick=()=>{
+    const fb=$("#fb"), ans=session.picked.join(" ");
+    if(ans===s.answer){ fb.className="feedback good"; fb.textContent="句子对了"; ding(true); state.coins+=2; session.score+=1; save();
+      session.timer=setTimeout(()=>{ if(!session||session.mode!=="sentence") return; session.index+=1; showSentence(); },700);
+    }else{ fb.className="feedback bad"; fb.textContent="可以参考："+s.answer; ding(false); }
+  };
+}
+function finish(title, score, total){
+  const scoreText=total?`<p class="sub">${total} 题里对了 ${score} 题。</p>`:`<p class="sub">可以换个玩法，也可以再来一组。</p>`;
+  const moreLine=session.mode==="sentence"&&session.more?`<p class="sub">这个单元还有句子。再排一批，会换成本单元里没排过的。</p>`:"";
+  const again=session.mode==="sentence"?(session.more?"再排一批":"再排一次"):"再来一组";
+  render(`<section class="panel"><h2>${esc(title)}</h2>${scoreText}${moreLine}
+    <div class="stack"><button class="btn primary" id="again">${again}</button><button class="btn ghost" id="back">${session.scope==="unit"?"回到玩法":"回首页"}</button></div></section>`);
+  $("#again").onclick=()=>{
+    if(session.mode==="sentence") return startSentences(session.book,session.unit,true);
+    if(session.mode==="test"&&session.scope==="all") return startMix();
+    if(session.mode==="test") return startTest(session.book,session.unit);
+    if(session.scope==="wrong") return startWrong(null,null);
+    startMode(session.book,session.unit,session.mode);
+  };
+  $("#back").onclick=goBack;
+}
+function showParent(){
+  render(`<div class="row" style="margin-bottom:12px"><button class="back" id="back">← 返回</button></div>
+    <section class="panel"><h2>给家长</h2>
+      <div class="note">建议从三年级上册的「单词学习」开始，再玩认读和听音。拼写和句子可以后玩。清空只影响现在这台设备上的这个浏览器。</div>
       <div class="stack">
         <button class="btn primary" id="exp">导出进度</button>
         <button class="btn" id="imp">导入进度</button>
-        <button class="btn ghost" id="clear">清空这台设备上的进度</button>
+        <button class="btn ghost" id="clear">一键清空学习进度</button>
       </div>
       <input id="file" class="hide" type="file" accept="application/json">
     </section>`);
-  $("#back").onclick = home;
-  $("#exp").onclick = exportProgress;
-  $("#imp").onclick = () => $("#file").click();
-  $("#file").onchange = importProgress;
-  $("#clear").onclick = () => {
-    if (!confirm("清空后，这台设备上的金币和已认识的词都会没有。确定吗？")) return;
-    state = freshState();
-    save();
-    home();
+  $("#back").onclick=home;
+  $("#exp").onclick=exportProgress;
+  $("#imp").onclick=()=>$("#file").click();
+  $("#file").onchange=importProgress;
+  $("#clear").onclick=()=>{
+    if(!confirm("清空后，这台设备上的金币、连续答对和已认识的词都会没有。确定吗？")) return;
+    state=freshState(); save(); home();
   };
 }
 function exportProgress(){
-  const blob = new Blob([JSON.stringify(state)], {type:"application/json"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "英语冒险岛-进度.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
+  const blob=new Blob([JSON.stringify(state)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="英语冒险岛-进度.json"; a.click(); URL.revokeObjectURL(a.href);
 }
 function importProgress(e){
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
+  const file=e.target.files&&e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
     try{
-      const data = JSON.parse(reader.result);
-      if (!data || typeof data !== "object" || !data.known) throw new Error("bad");
-      state = Object.assign(freshState(), data);
-      if (!state.today || state.today.date !== todayStr()) state.today = {date:todayStr(), n:0};
-      save();
-      alert("进度已导回来。");
-      home();
-    }catch(err){
-      alert("这个文件不是进度备份。");
-    }
+      const data=JSON.parse(reader.result);
+      if(!data||!data.known) throw new Error("bad");
+      state=Object.assign(freshState(),data);
+      if(!state.today||state.today.date!==todayStr()) state.today={date:todayStr(),n:0};
+      save(); alert("进度已导回来。"); home();
+    }catch(err){ alert("这个文件不是进度备份。"); }
   };
   reader.readAsText(file);
 }
-
-if (!books().length){
-  main.innerHTML = `<section class="panel"><h2>词库没有加载</h2><p class="sub">请确认 words.js 和 index.html 在同一个文件夹，并用浏览器打开 index.html。</p></section>`;
-} else {
-  paintStats();
-  home();
-}
-if (window.speechSynthesis) window.speechSynthesis.getVoices();
+if(!books().length){
+  main.innerHTML=`<section class="panel"><h2>词库没有加载</h2><p class="sub">请确认 words.js 和 index.html 在同一个文件夹。</p></section>`;
+}else{ paintStats(); home(); }
+if(window.speechSynthesis) window.speechSynthesis.getVoices();
 </script>
 </body>
 </html>
