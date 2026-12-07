@@ -231,27 +231,46 @@ function unitSentences(unit){
   return out;
 }
 function tagWord(book,unit,w){ return {en:w.en,zh:w.zh,bookId:book.id,unitId:unit.id}; }
+let speakAudio=null;
+function markSpeak(on){
+  const b=$("#say");
+  if(b) b.classList.toggle("on", !!on);
+  if(on){ const note=$("#speakNote"); if(note) note.textContent=""; }
+}
 function showSpeakHelp(){
   const note=$("#speakNote");
   if(!note) return;
-  note.textContent=window.speechSynthesis?"没读出来。请关掉手机侧面的静音键，把音量开大，再点一次。":"这个浏览器不能朗读。请用手机自带的 Safari 或 Chrome 打开。";
+  note.textContent="没读出来。请把媒体音量开大。戴着蓝牙耳机时，音量键调的是耳机的音量。";
 }
-function speak(text){
+function speakWithBrowser(text){
   const synth=window.speechSynthesis;
-  if(!synth||!text){ showSpeakHelp(); return; }
+  if(!synth){ showSpeakHelp(); return; }
   const u=new SpeechSynthesisUtterance(String(text));
   window.speechUtterance=u;
   u.lang="en-US"; u.rate=0.82;
   u.onerror=(ev)=>{ const reason=ev&&ev.error; if(reason==="interrupted"||reason==="canceled"||reason==="not-allowed") return; showSpeakHelp(); };
-  u.onstart=()=>{ const b=$("#say"); if(b) b.classList.add("on"); const note=$("#speakNote"); if(note) note.textContent=""; };
-  u.onend=()=>{ const b=$("#say"); if(b) b.classList.remove("on"); };
-  const kick=()=>{
-    try{ synth.resume(); synth.speak(u); synth.resume(); }
-    catch(e){ showSpeakHelp(); }
-  };
-  // 苹果手机上，先 cancel 再立刻 speak 会把这次朗读一起取消，所以空闲时直接读。
-  if(synth.speaking||synth.pending){ synth.cancel(); setTimeout(kick, 120); }
-  else kick();
+  u.onstart=()=>markSpeak(true);
+  u.onend=()=>markSpeak(false);
+  try{
+    if(synth.speaking||synth.pending) synth.cancel();
+    synth.resume(); synth.speak(u);
+  }catch(e){ showSpeakHelp(); }
+}
+function speak(text){
+  const line=String(text||"").replace(/[.?!]+$/,"").trim();
+  if(!line) return;
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  if(speakAudio){ speakAudio.pause(); speakAudio.src=""; speakAudio=null; }
+  // 用普通音频播放，安卓蓝牙耳机走的是媒体音量，浏览器自带朗读经常不进耳机。
+  const audio=new Audio("https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(line)+"&type=2");
+  speakAudio=audio;
+  let fell=false;
+  const fallback=()=>{ if(fell||speakAudio!==audio) return; fell=true; markSpeak(false); speakWithBrowser(line); };
+  audio.onplaying=()=>markSpeak(true);
+  audio.onended=()=>markSpeak(false);
+  audio.onerror=fallback;
+  const played=audio.play();
+  if(played&&played.catch) played.catch(fallback);
 }
 function bindSay(text){
   const b=$("#say");
