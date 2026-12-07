@@ -48,6 +48,8 @@ h2{margin:0;font-size:22px}
 .bar span{display:block;height:100%;background:linear-gradient(90deg,#3d6bff,#37c59a)}
 .pic{font-size:64px;text-align:center;line-height:1.2;min-height:72px}
 .word{font-size:42px;font-weight:900;text-align:center;line-height:1.15;word-break:break-word}
+button.word{display:block;width:100%;background:transparent;color:inherit;padding:6px 0}
+.speak.on{background:#d5e2ff}
 .zh{font-size:22px;text-align:center;margin-top:8px}
 .speak{width:74px;height:74px;border-radius:50%;margin:12px auto;display:grid;place-items:center;font-size:32px;background:#eef3ff}
 .feedback{min-height:28px;text-align:center;font-weight:900;margin:8px 0}
@@ -229,15 +231,33 @@ function unitSentences(unit){
   return out;
 }
 function tagWord(book,unit,w){ return {en:w.en,zh:w.zh,bookId:book.id,unitId:unit.id}; }
+function showSpeakHelp(){
+  const note=$("#speakNote");
+  if(!note) return;
+  note.textContent=window.speechSynthesis?"没读出来。请关掉手机侧面的静音键，把音量开大，再点一次。":"这个浏览器不能朗读。请用手机自带的 Safari 或 Chrome 打开。";
+}
 function speak(text){
-  if(!window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang="en-US"; u.rate=0.78;
-  const vs=window.speechSynthesis.getVoices();
-  const v=vs.find(x=>x.lang==="en-US")||vs.find(x=>(x.lang||"").startsWith("en"));
-  if(v) u.voice=v;
-  window.speechSynthesis.speak(u);
+  const synth=window.speechSynthesis;
+  if(!synth||!text){ showSpeakHelp(); return; }
+  const u=new SpeechSynthesisUtterance(String(text));
+  window.speechUtterance=u;
+  u.lang="en-US"; u.rate=0.82;
+  u.onerror=(ev)=>{ const reason=ev&&ev.error; if(reason==="interrupted"||reason==="canceled"||reason==="not-allowed") return; showSpeakHelp(); };
+  u.onstart=()=>{ const b=$("#say"); if(b) b.classList.add("on"); const note=$("#speakNote"); if(note) note.textContent=""; };
+  u.onend=()=>{ const b=$("#say"); if(b) b.classList.remove("on"); };
+  const kick=()=>{
+    try{ synth.resume(); synth.speak(u); synth.resume(); }
+    catch(e){ showSpeakHelp(); }
+  };
+  // 苹果手机上，先 cancel 再立刻 speak 会把这次朗读一起取消，所以空闲时直接读。
+  if(synth.speaking||synth.pending){ synth.cancel(); setTimeout(kick, 120); }
+  else kick();
+}
+function bindSay(text){
+  const b=$("#say");
+  if(b) b.onclick=()=>speak(text);
+  const w=$("#word");
+  if(w) w.onclick=()=>speak(text);
 }
 let audioCtx;
 function ding(ok){
@@ -411,14 +431,15 @@ function showLearn(){
     <p class="sub" style="text-align:center">单词学习 ${session.index+1} / ${session.words.length}</p>
     <section class="panel">
       <div class="pic">${pic||"🔊"}</div>
-      <div class="word">${esc(w.en)}</div>
-      <button class="speak" id="say">🔊</button>
+      <button type="button" class="word" id="word">${esc(w.en)}</button>
+      <button type="button" class="speak" id="say">🔊</button>
+      <p class="sub" id="speakNote" style="text-align:center"></p>
       <div class="zh">${esc(w.zh)}</div>
-      <p class="sub" style="text-align:center">先听，再跟着读两遍，最后用中文说出来。</p>
+      <p class="sub" style="text-align:center">点单词或喇叭听读音，再跟着读两遍。</p>
       <button class="btn primary" id="next">${session.index+1>=session.words.length?"学完了":"下一个"}</button>
     </section>`);
   bindLeave();
-  $("#say").onclick=()=>speak(w.en);
+  bindSay(w.en);
   speak(w.en);
   $("#next").onclick=()=>{ session.index+=1; showLearn(); };
 }
@@ -430,15 +451,16 @@ function showRead(){
   const title=session.mode==="test"?`单元测试 ${session.index+1} / ${session.questions.length}`:`单词认读 ${session.index+1} / ${session.words.length}`;
   render(`${headBack()}<p class="sub" style="text-align:center">${title}</p>
     <section class="panel">
-      <div class="word">${esc(w.en)}</div>
-      <button class="speak" id="say">🔊</button>
+      <button type="button" class="word" id="word">${esc(w.en)}</button>
+      <button type="button" class="speak" id="say">🔊</button>
+      <p class="sub" id="speakNote" style="text-align:center"></p>
       <p class="sub" style="text-align:center">它是什么意思？</p>
       <div class="grid">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.zh)}</button>`).join("")}</div>
       <div class="feedback" id="fb"></div>
       <button class="btn primary" id="next" disabled>下一题</button>
     </section>`);
   bindLeave();
-  $("#say").onclick=()=>speak(w.en);
+  bindSay(w.en);
   speak(w.en);
   const buttons=[...main.querySelectorAll(".opt")];
   buttons.forEach((btn,i)=>btn.onclick=()=>answerChoice(btn,opts[i],w,buttons,"zh"));
@@ -453,14 +475,15 @@ function showHear(){
   render(`${headBack()}<p class="sub" style="text-align:center">${title}</p>
     <section class="panel">
       <div class="pic">👂</div>
-      <button class="speak" id="say">🔊</button>
+      <button type="button" class="speak" id="say">🔊</button>
+      <p class="sub" id="speakNote" style="text-align:center"></p>
       <p class="sub" style="text-align:center">听一听，选出这个单词</p>
       <div class="grid">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.en)}</button>`).join("")}</div>
       <div class="feedback" id="fb"></div>
       <button class="btn primary" id="next" disabled>下一题</button>
     </section>`);
   bindLeave();
-  $("#say").onclick=()=>speak(w.en);
+  bindSay(w.en);
   speak(w.en);
   const buttons=[...main.querySelectorAll(".opt")];
   buttons.forEach((btn,i)=>btn.onclick=()=>answerChoice(btn,opts[i],w,buttons,"en"));
@@ -525,14 +548,15 @@ function showSpell(){
     <section class="panel">
       <div class="pic">${emoji(w.en)||"🔤"}</div>
       <div class="zh">${esc(w.zh)}</div>
-      <button class="speak" id="say">🔊</button>
+      <button type="button" class="speak" id="say">🔊</button>
+      <p class="sub" id="speakNote" style="text-align:center"></p>
       <div class="slots">${w.en.split("").map(()=>`<div class="slot"></div>`).join("")}</div>
       <div class="letters">${letters.map((ch,i)=>`<button class="letter" data-i="${i}">${esc(ch)}</button>`).join("")}</div>
       <div class="feedback" id="fb"></div>
       <div class="row"><button class="btn" id="reset">重拼</button><button class="btn primary" id="check">看一看</button></div>
     </section>`);
   bindLeave();
-  $("#say").onclick=()=>speak(w.en);
+  bindSay(w.en);
   main.querySelectorAll(".letter").forEach(btn=>btn.onclick=()=>{
     if(btn.classList.contains("used")||session.built.length>=w.en.length) return;
     btn.classList.add("used"); session.built+=btn.textContent; paintSlots();
@@ -716,7 +740,10 @@ function importProgress(e){
 if(!books().length){
   main.innerHTML=`<section class="panel"><h2>词库没有加载</h2><p class="sub">请确认 words.js 和 index.html 在同一个文件夹。</p></section>`;
 }else{ paintStats(); home(); }
-if(window.speechSynthesis) window.speechSynthesis.getVoices();
+if(window.speechSynthesis){
+  window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+  window.speechSynthesis.getVoices();
+}
 </script>
 </body>
 </html>
