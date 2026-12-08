@@ -3,94 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3d6bff">
+<meta name="theme-color" content="#1c6b4a">
 <title>英语冒险岛</title>
 <style>
-:root{
-  --ink:#24304a; --muted:#6d7b95; --blue:#3d6bff;
-  --bg:#eef3ff; --line:#e4eaf6; --good:#128a68; --bad:#e26b7a;
-}
+:root{--ink:#1c3344;--muted:#5d6f66;--good:#128a68;--bad:#d45d6b;--line:#e6ddcc}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#dce7ff 0,#f7f9ff 280px)}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:#8fd4ff}
 button,input{font:inherit}
 button{cursor:pointer;border:0;touch-action:manipulation}
 button:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
-.app{max-width:520px;margin:0 auto;padding:14px 14px 36px;min-height:100vh}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
-.logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#4d74ff,#8a78f5);color:#fff;font-size:22px}
-.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:12px;font-weight:800}
-.hero{background:linear-gradient(135deg,#3f6dff,#7a6aee);color:#fff;border-radius:24px;padding:20px 18px;box-shadow:0 12px 28px rgba(61,90,180,.22)}
-.hero h1{margin:0 0 8px;font-size:26px;line-height:1.3}
-.hero p{margin:0;line-height:1.65;color:#f3f5ff}
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
-.stack{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.choice,.mode{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;width:100%;color:var(--ink)}
-.choice b,.mode b{display:block;font-size:16px}
-.choice small,.mode small{color:var(--muted);line-height:1.4}
-.choice .go{margin-left:auto;color:var(--blue);font-weight:900}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.mode{align-items:flex-start;min-height:112px;flex-direction:column;gap:4px}
-.mode .emoji{font-size:26px;line-height:1}
-.mark{font-size:12px;font-weight:800;color:#8a5a00;background:#fff3cc;border-radius:999px;padding:2px 8px;margin-left:6px}
-.btn{min-height:52px;padding:12px 16px;border-radius:16px;font-weight:900;background:#eef2ff;color:#3c57c9;width:100%}
-.btn.primary{background:linear-gradient(135deg,#3d6bff,#7466ee);color:#fff}
-.btn.ghost{background:transparent;color:#5c6d8e;min-height:42px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:10px 10px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.brand{font-weight:900;font-size:18px;color:#17324a}
+.pills{display:flex;gap:6px}
+.pill{background:#fff;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:900;box-shadow:0 3px 0 #d5e7f4}
+.world{position:relative;height:760px;border-radius:28px;overflow:hidden;background:linear-gradient(#79c8ff 0 42%,#8fd36a 42% 68%,#e7c56a 68%);box-shadow:0 14px 0 rgba(23,70,110,.12)}
+.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ribbon{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff6d8;color:#8a4b12;font-weight:900;border-radius:999px;padding:6px 14px;box-shadow:0 4px 0 #e7c98a;z-index:4}
+.pin{position:absolute;width:132px;background:transparent;color:#17324a;z-index:2;padding:0}
+.pin .blob{width:104px;height:104px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:40px;box-shadow:0 8px 0 rgba(0,0,0,.16);border:4px solid #fff}
+.pin b{display:block;margin-top:4px;font-size:14px;text-shadow:0 1px 0 #fff}
+.pin .stars{color:#e2a20a;letter-spacing:1px;font-size:14px}
+.pin.lock .blob{filter:saturate(.4) brightness(.9)}
+.pin.lock::after{content:"🔒";position:absolute;right:10px;top:4px;font-size:18px;background:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.pin.shake{animation:shake .35s linear}
+.p-forest{left:4%;top:7%}.p-forest .blob{background:radial-gradient(circle at 50% 70%,#3e9a45,#b6e38a)}
+.p-ocean{right:2%;top:24%}.p-ocean .blob{background:radial-gradient(circle at 50% 40%,#7ad7f0,#1477b8)}
+.p-castle{left:6%;top:43%}.p-castle .blob{background:radial-gradient(circle at 50% 40%,#b9a6f0,#4d3d86)}
+.p-cave{right:4%;top:58%}.p-cave .blob{background:radial-gradient(circle at 50% 40%,#6b5a78,#241826)}
+.p-chest{left:28%;top:73%}.p-chest .blob{background:radial-gradient(circle at 50% 40%,#ffd56a,#c47a22)}
+.explorer{position:absolute;z-index:3;font-size:46px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18));pointer-events:none}
+.at-forest{left:30%;top:16%}.at-ocean{left:48%;top:32%}.at-castle{left:34%;top:50%}.at-cave{left:46%;top:64%}.at-chest{left:52%;top:78%}
+.map-tools{display:flex;gap:8px;margin-top:10px}
+.map-tools .btn{flex:1}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.play{position:relative;min-height:640px;border-radius:28px;overflow:hidden}
+.play.forest{background:linear-gradient(#8fd4ff 0 42%,#7dcc6a 42% 70%,#4e9d45 70%)}
+.play.ocean{background:linear-gradient(#9ee7ff,#1477b8 55%,#0b4f86)}
+.play.castle{background:linear-gradient(#241848,#6d5cae 46%,#3c2f16 46%)}
+.play.cave{background:radial-gradient(circle at 50% 30%,#5a3d55,#140f18 68%)}
+.play.chest{background:linear-gradient(#f6d48a,#c47a22 50%,#6b4420)}
+.deco{position:absolute;pointer-events:none;z-index:1}
+.sun{width:64px;height:64px;border-radius:50%;background:#ffe56a;top:18px;right:18px;box-shadow:0 0 0 10px rgba(255,229,106,.35)}
+.cloud{font-size:34px;top:24px}
+.tree{font-size:54px}
+.bubble-deco{font-size:22px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.float-back{position:absolute;z-index:6;top:12px;left:12px;background:rgba(255,255,255,.92);color:#17324a;border-radius:999px;padding:8px 14px;font-weight:900;min-height:44px}
+.monster{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:108px;z-index:2;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
+.door{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:140px;height:180px;border-radius:70px 70px 12px 12px;background:linear-gradient(#8d5a32,#5a3218);border:8px solid #e7c56a;z-index:1;box-shadow:inset 0 0 0 6px #6b3e1c}
+.thing{position:absolute;z-index:3;width:92px;height:96px;border-radius:26px;background:rgba(255,255,255,.92);box-shadow:0 7px 0 rgba(0,0,0,.14);animation:float 2.8s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.thing.good{background:#d9ffe8;transform:scale(1.06)}
+.thing.bad{background:#ffd7dd;animation:shake .35s linear}
+.bubble{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;background:rgba(255,255,255,.95);border-radius:22px;padding:12px;box-shadow:0 8px 0 rgba(0,0,0,.08)}
+.bubble .speak{width:56px;height:56px;font-size:26px;margin:4px auto}
+.bubble .en{font-size:28px}
+.thing .emo{font-size:36px;line-height:1}
+.thing .wordy{font-size:16px;line-height:1.15;padding:4px;text-align:center}
+.thing .cap{font-size:12px;font-weight:800;line-height:1.1;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--ink)}
+.choice b{display:block}
+.choice small{color:var(--muted)}
+.choice .go{margin-left:auto;color:#1c7a4a;font-weight:900}
+.btn{min-height:52px;padding:12px 16px;border-radius:16px;font-weight:900;background:#e7f6ee;color:#146b42;width:100%}
+.btn.primary{background:linear-gradient(135deg,#1f9d5c,#147a84);color:#fff}
+.btn.ghost{background:transparent;color:#5d6f66;min-height:42px}
 .btn:disabled{opacity:.45}
 .row{display:flex;gap:8px}
 .row .btn{flex:1}
-.back{background:#eef2ff;color:#3c57c9;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:800}
+.back{background:#e7f3ea;color:#146b42;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:800}
 h2{margin:0;font-size:22px}
 .sub{color:var(--muted);margin:6px 0 0;line-height:1.5}
-.bar{height:10px;background:#e7edf8;border-radius:99px;overflow:hidden;margin-top:10px}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,#3d6bff,#37c59a)}
-.pic{font-size:64px;text-align:center;line-height:1.2;min-height:72px}
-.word{font-size:42px;font-weight:900;text-align:center;line-height:1.15;word-break:break-word}
-button.word{display:block;width:100%;background:transparent;color:inherit;padding:6px 0}
-.speak.on{background:#d5e2ff}
-.zh{font-size:22px;text-align:center;margin-top:8px}
-.speak{width:74px;height:74px;border-radius:50%;margin:12px auto;display:grid;place-items:center;font-size:32px;background:#eef3ff}
-.feedback{min-height:28px;text-align:center;font-weight:900;margin:8px 0}
+.quest{text-align:center;font-weight:900;font-size:18px;margin:0}
+.en{font-size:40px;font-weight:900;text-align:center;line-height:1.15;word-break:break-word}
+button.en{display:block;width:100%;background:transparent;color:inherit;padding:4px 0}
+.zh{font-size:22px;text-align:center;margin-top:4px}
+.speak{width:74px;height:74px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font-size:32px;background:#e7f6ee}
+.speak.on{background:#c6efd8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.spot{min-height:104px;border-radius:20px;background:#f4faf6;border:2px solid transparent;font-weight:900}
+.spot .emo{font-size:42px;display:block}
+.spot .wordy{font-size:20px;line-height:1.25;padding:6px}
+.spot.good{background:#e5f8f1;border-color:#35bd8b}
+.spot.bad{background:#fff0f2;border-color:#f0a0ab}
+.feedback{min-height:28px;text-align:center;font-weight:900;margin:10px 0 0}
 .feedback.good{color:var(--good)}
 .feedback.bad{color:var(--bad)}
-.opt,.tile{min-height:64px;border-radius:16px;background:#f4f7ff;font-size:18px;font-weight:900;color:var(--ink);border:2px solid transparent}
-.opt.good,.tile.done{background:#e5f8f1;border-color:#35bd8b}
-.opt.bad{background:#fff0f2;border-color:#f0a0ab}
-.tile.on{border-color:#6d86f5;background:#eaf0ff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.boss{text-align:center;margin-bottom:8px}
+.boss-face{font-size:54px;line-height:1}
+.hp{height:12px;background:#f0d5d8;border-radius:99px;overflow:hidden;margin:8px 20px 0}
+.hp span{display:block;height:100%;background:linear-gradient(90deg,#e15b68,#f0a35a)}
 .slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:52px;margin:8px 0}
-.slot{min-width:34px;height:46px;padding:0 8px;border:2px dashed #c5d0ea;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:18px}
-.slot.on{border-style:solid;background:#eef2ff}
+.slot{min-width:34px;height:46px;padding:0 8px;border:2px dashed #c9b89a;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:20px;background:#fff}
+.slot.on{border-style:solid;background:#fff6df}
 .letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.letter{width:46px;height:46px;border-radius:12px;background:#eef2ff;font-weight:900;font-size:20px}
-.letter.used{opacity:.3}
-.note{background:#fff8e8;border-radius:14px;padding:12px;color:#6d5420;line-height:1.6;font-size:14px}
+.letter{min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:#fff6df;font-weight:900;font-size:20px}
+.letter.used{opacity:.35}
+.note{background:#fff6df;border-radius:14px;padding:12px;color:#6d5420;line-height:1.6;font-size:14px}
 .hide{display:none}
-footer{color:#91a0b8;font-size:12px;line-height:1.6;text-align:center;margin-top:18px}
+.mark{font-size:12px;font-weight:800;color:#8a5a00;background:#fff3cc;border-radius:999px;padding:2px 8px;margin-left:6px}
+footer{color:#7d8c84;font-size:12px;line-height:1.6;text-align:center;margin-top:16px}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><div class="logo">🏝️</div><div>英语冒险岛</div></div>
+    <div class="brand">🏝️ 英语冒险岛</div>
     <div class="pills">
       <div class="pill">🪙 <span id="coins">0</span></div>
+      <div class="pill">📘 <span id="known">0</span></div>
       <div class="pill">🔥 <span id="streak">0</span></div>
-      <div class="pill">今天 <span id="today">0</span></div>
     </div>
   </header>
   <main id="main"></main>
-  <footer>进度只在这台手机的这个浏览器里。清空或换设备前，先在「给家长」里导出。</footer>
+  <footer>进度只在这台手机的这个浏览器里。换设备前，先在地图页导出。</footer>
 </div>
 <script src="words.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const main = $("#main");
-const KEY = "english-adventure-v2";
+const KEY = "english-adventure-island-v1";
 const EMOJI = {
-  hello:"👋", hi:"👋", i:"🙋", my:"🎒", your:"👉", book:"📚", school:"🏫", pen:"🖊️", pencil:"✏️",
+  hello:"👋", hi:"👋", i:"🙋", book:"📚", school:"🏫", pen:"🖊️", pencil:"✏️",
   bag:"🎒", schoolbag:"🎒", ruler:"📏", eraser:"🧼", apple:"🍎", cat:"🐱", dog:"🐶", bird:"🐦",
   fish:"🐟", milk:"🥛", water:"💧", rice:"🍚", bread:"🍞", cake:"🎂", egg:"🥚", banana:"🍌",
   sun:"☀️", moon:"🌙", star:"⭐", tree:"🌳", flower:"🌸", rain:"🌧️", snow:"❄️", car:"🚗",
@@ -98,149 +133,111 @@ const EMOJI = {
   chair:"🪑", door:"🚪", ball:"⚽", football:"⚽", basketball:"🏀", music:"🎵", song:"🎵",
   family:"👨‍👩‍👧", dad:"👨", mum:"👩", mother:"👩", father:"👨", baby:"👶", friend:"🤝",
   red:"🔴", blue:"🔵", green:"🟢", yellow:"🟡", black:"⚫", pink:"🩷", orange:"🟠",
-  one:"1️⃣", two:"2️⃣", three:"3️⃣", cat:"🐱", tiger:"🐯", panda:"🐼", monkey:"🐵", lion:"🦁",
+  one:"1️⃣", two:"2️⃣", three:"3️⃣", tiger:"🐯", panda:"🐼", monkey:"🐵", lion:"🦁",
   elephant:"🐘", bear:"🐻", zebra:"🦓", pig:"🐷", cow:"🐄", sheep:"🐑", hat:"🎩", shoe:"👟",
-  clock:"⏰", cake:"🎂", gift:"🎁", present:"🎁", heart:"❤️", eye:"👁️", hand:"✋",
+  clock:"⏰", gift:"🎁", present:"🎁", heart:"❤️", eye:"👁️", hand:"✋",
   food:"🍽️", noodle:"🍜", noodles:"🍜", juice:"🧃", tea:"🍵", doctor:"🩺", teacher:"👩‍🏫",
-  happy:"😊", sad:"😢", angry:"😠", cry:"😭", laugh:"😄", ill:"🤒", medicine:"💊"
+  happy:"😊", sad:"😢", angry:"😠", cry:"😭", laugh:"😄", ill:"🤒", medicine:"💊",
+  name:"📛", goodbye:"🚶", good:"👍", morning:"🌅", "good morning":"🌅", ms:"👩",
+  nice:"😊", day:"📅", what:"❓", welcome:"🤗", stand:"🧍", sit:"🪑", "stand up":"🧍",
+  "sit down":"🪑", open:"📂", close:"📕", point:"👉", say:"🗣️", read:"📖", listen:"👂", write:"✍️"
 };
-const SKIP_NOUN = new Set("i,you,he,she,we,they,me,my,your,his,her,our,it,a,an,the,hello,hi,goodbye,bye,yes,no,ok,please,thanks,thank,good,nice,happy,sad,angry,big,small,long,short,hot,cold,new,old,red,blue,green,yellow,black,white,pink,orange,brown,purple,ill,one,two,three,four,five,six,seven,eight,nine,ten,what,where,who,how,this,that,have,has,do,go,come,like,play,look,see,say,cry,laugh,love,am,is,are,be,and,or,to,of,in,on,at,up,down,ms,mr,miss".split(","));
-const COLOR_WORD = new Set(["red","blue","green","yellow","black","white","pink","orange","brown","purple","grey","gray"]);
-const FEEL_WORD = {happy:"我很开心。",sad:"我很难过。",angry:"我很生气。",ill:"我生病了。"};
-const FEEL_Q = {happy:"你开心吗？",sad:"你难过吗？",angry:"你生气吗？",ill:"你生病了吗？"};
-const PLURAL = new Set(["noodles","shoes","socks","grapes","chips","trousers","glasses","scissors","clothes","shorts","people","oats","fries"]);
-const UNCOUNT = new Set(["milk","water","rice","bread","music","rain","snow","food","juice","tea","medicine","fire","grass","paper","cotton","wheat","air","silk","gold","sugar","oil","soup","chocolate","cola","plastic","metal","money","rubbish","homework","life","nature","friendship","magic","health","luck","space","wind","candy","hair","meat","beef","chicken","fruit"]);
-const TIME_WORD = new Set("morning,afternoon,evening,night,noon,today,tomorrow,yesterday,monday,tuesday,wednesday,thursday,friday,saturday,sunday,spring,summer,autumn,winter,january,february,march,april,may,june,july,august,september,october,november,december".split(","));
-const SUBJECT = new Set(["english","maths","math","science","art","chinese","history","pe"]);
-const VERB = new Set("stand,sit,open,close,point,read,listen,write,meet,help,sing,know,find,guess,pack,want,count,make,draw,move,dance,touch,hear,smell,talk,eat,stop,ask,answer,swim,learn,watch,study,grow,tell,need,visit,teach,jump,hope,lose,keep,remember,fail,give,try,wash,feed,feel,enjoy,turn,happen,wait,join,live,wear,walk,cross,bring,shout,shake,practise,practice,shine,win,dig,sleep,choose,throw,recycle,buy,hurry,drink,complete,sell,drive,celebrate,pay,ride,mean,become,pull,save,protect,solve,steal,climb,spend,smile,peel,debate,explore,fold,speak,splash,act,worry,paint,share,think,cough,break,run,put,cooking,back,past,matter,could,would,should,can,might,must".split(","));
-const ADJ = new Set("great,hungry,many,far,better,full,enough,just,any,also,again,never,always,quite,both,each,next,most,another,everything,everybody,everyone,someone,anything,everywhere,together,here,there,now,not,too,from,for,but,out,them,him,into,over,off,than,away,across,later,because,all,first,second,third,left,lot,half,age,welcome,weather,middle".split(","));
+const LANDS = [
+  {id:"forest", ico:"🌳", name:"单词森林"},
+  {id:"ocean", ico:"🐚", name:"海洋世界"},
+  {id:"castle", ico:"🏰", name:"魔法城堡"},
+  {id:"cave", ico:"👾", name:"怪兽洞穴"},
+  {id:"chest", ico:"🎁", name:"宝藏密室"}
+];
+const SPOTS=[{l:"8%",t:"24%"},{l:"64%",t:"18%"},{l:"12%",t:"48%"},{l:"60%",t:"44%"}];
 
 function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
-function freshState(){ return {coins:0,streak:0,known:{},skipped:{},last:null,today:{date:todayStr(),n:0}}; }
+function freshState(){ return {coins:0,streak:0,known:{},clears:{},last:null,queue:{},today:{date:todayStr(),n:0}}; }
 function load(){
   let s; try{ s=JSON.parse(localStorage.getItem(KEY))||freshState(); }catch(e){ s=freshState(); }
-  s.known=s.known||{}; s.skipped=s.skipped||{}; s.streak=s.streak||0;
+  s.known=s.known||{}; s.clears=s.clears||{}; s.queue=s.queue||{}; s.streak=s.streak||0; s.coins=s.coins||0;
   if(!s.today||s.today.date!==todayStr()) s.today={date:todayStr(),n:0};
   return s;
 }
 let state=load();
+let session=null;
+let speakAudio=null;
 function save(){ localStorage.setItem(KEY, JSON.stringify(state)); paintStats(); }
-function paintStats(){
-  $("#coins").textContent=state.coins||0;
-  $("#streak").textContent=state.streak||0;
-  $("#today").textContent=state.today.n||0;
-}
 function books(){ return window.WORD_BOOKS||[]; }
 function findBook(id){ return books().find(b=>b.id===id); }
 function findUnit(book,id){ return book&&book.units.find(u=>u.id===id); }
-function wkey(bid,uid,en){ return bid+"|"+uid+"|"+en.toLowerCase(); }
-function stat(bid,uid,en){ return state.known[wkey(bid,uid,en)]||{ok:0,bad:0,seen:0}; }
-function knownCount(book,unit){ return unit.words.filter(w=>stat(book.id,unit.id,w.en).ok>=1).length; }
-function wrongWords(book,unit){
-  const list=[];
-  const scan=(b,u)=>u.words.forEach(w=>{ const s=stat(b.id,u.id,w.en); if(s.bad>s.ok) list.push(tagWord(b,u,w)); });
-  if(book&&unit) scan(book,unit);
-  else books().forEach(b=>b.units.forEach(u=>scan(b,u)));
-  return list;
+function currentBook(){ return state.last&&findBook(state.last.book); }
+function currentUnit(){ return currentBook()&&findUnit(currentBook(), state.last.unit); }
+function wkey(en, book, unit){
+  const b=book||(state.last&&state.last.book), u=unit||(state.last&&state.last.unit);
+  return b+"|"+u+"|"+String(en||"").toLowerCase();
 }
-function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+function stat(en){ return state.known[wkey(en)]||{ok:0,bad:0,seen:0}; }
+function knownAll(){
+  let n=0;
+  books().forEach(b=>b.units.forEach(u=>u.words.forEach(w=>{
+    if((state.known[wkey(w.en,b.id,u.id)]||{}).ok>=1) n++;
+  })));
+  return n;
+}
+function unitKnown(){
+  const u=currentUnit(); if(!u) return 0;
+  return u.words.filter(w=>stat(w.en).ok>=1).length;
+}
+function unitSize(){ const u=currentUnit(); return u?u.words.length:0; }
+function clearCount(land){
+  if(!state.last) return 0;
+  const bag=state.clears[state.last.book+"|"+state.last.unit]||{};
+  return bag[land]||0;
+}
+function unlocked(id){
+  if(!currentUnit()) return false;
+  const known=unitKnown(), total=unitSize();
+  if(id==="forest") return true;
+  if(id==="ocean") return clearCount("forest")>=1||known>=Math.min(4,total);
+  if(id==="castle") return clearCount("ocean")>=1||known>=Math.min(8,total);
+  if(id==="cave") return clearCount("castle")>=1||known>=Math.min(12,total)||(total>0&&known>=total);
+  if(id==="chest") return clearCount("forest")>=1||known>=Math.min(4,total);
+  return false;
+}
+function stars(id){
+  const n=Math.min(3,clearCount(id));
+  return "★".repeat(n)+"☆".repeat(3-n);
+}
+function heroAt(){
+  const order=["forest","ocean","castle","cave","chest"];
+  let at="forest";
+  order.forEach(id=>{ if(unlocked(id)) at=id; });
+  return at;
+}
+function lockText(id){
+  if(!currentUnit()) return "先选一个单元";
+  if(unlocked(id)) return clearCount(id)?stars(id):"可以进入";
+  if(id==="ocean") return "先收集森林宝物";
+  if(id==="castle") return "先在海里找到东西";
+  if(id==="cave") return "先打开城堡大门";
+  return "先去森林认识几个词";
+}
+function setStage(name){
+  document.querySelector(".app").className="app"+(name?" stage-"+name:"");
+}
+function paintStats(){
+  $("#coins").textContent=state.coins||0;
+  $("#known").textContent=knownAll();
+  $("#streak").textContent=state.streak||0;
+}
+function render(html){ main.innerHTML=html; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
 function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
 function emoji(en){ return EMOJI[String(en||"").toLowerCase()]||""; }
 function canSpell(en){ return /^[A-Za-z]+$/.test(en)&&en.length>=2&&en.length<=8; }
-function shortZh(zh){ return String(zh||"").split(/[，,；;（(]/)[0].replace(/[。．.\s]+$/,"")||"这个"; }
-function nounOk(zh){
-  const s=shortZh(zh);
-  if(!s||/[………]/.test(String(zh))) return false;
-  if(/^(给|去|把|让|使|用)/.test(s)) return false;
-  return true;
-}
-function makeSentence(parts, zh){ return {parts:parts, answer:parts.join(" "), zh:zh}; }
-function capWord(p){ return p.charAt(0).toUpperCase()+p.slice(1); }
-function art(word){ return /^[aeiou]/i.test(word)?"an":"a"; }
-function isNoun(w){
-  const en=String(w.en||""), k=en.toLowerCase();
-  if(!/^[A-Za-z]+$/.test(en)||en.length<3||/ly$/.test(k)) return false;
-  if(SKIP_NOUN.has(k)||VERB.has(k)||ADJ.has(k)||COLOR_WORD.has(k)||FEEL_WORD[k]||PLURAL.has(k)||UNCOUNT.has(k)||TIME_WORD.has(k)||SUBJECT.has(k)) return false;
-  if(!nounOk(w.zh)) return false;
-  const z=shortZh(w.zh);
-  return !!z&&z.length<=8&&!/地$|的$/.test(z);
-}
-function unitSentences(unit){
-  const words=(unit&&unit.words)||[];
-  const has=new Set(words.map(w=>String(w.en||"").toLowerCase()));
-  const out=[], seen=new Set();
-  const add=item=>{ if(!item||seen.has(item.answer)) return; seen.add(item.answer); out.push(item); };
-  const owns=[];
-  if(has.has("my")) owns.push(["my","我的"]);
-  if(has.has("your")) owns.push(["your","你的"]);
-  words.forEach(w=>{
-    const raw=String(w.en||"").trim().replace(/[.!?]+$/,"");
-    const bits=raw.split(/\s+/).filter(Boolean);
-    if(bits.length<2||bits.length>6||bits.some(p=>!/^[A-Za-z']+$/.test(p))) return;
-    const parts=bits.map((p,i)=>i===0?capWord(p):p);
-    parts[parts.length-1]+=".";
-    add(makeSentence(parts, w.zh));
-  });
-  words.forEach(w=>{
-    const k=String(w.en||"").toLowerCase();
-    if(!/^[A-Za-z]+$/.test(k)) return;
-    const z=shortZh(w.zh);
-    if(COLOR_WORD.has(k)){
-      add(makeSentence(["It","is",k+"."],"它是"+z+"。"));
-      add(makeSentence(["I","like",k+"."],"我喜欢"+z+"。"));
-      return;
-    }
-    if(FEEL_WORD[k]){
-      add(makeSentence(["I","am",k+"."], FEEL_WORD[k]));
-      add(makeSentence(["Are","you",k+"?"], FEEL_Q[k]));
-      return;
-    }
-    if(TIME_WORD.has(k)){
-      const show=/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)$/.test(k)?capWord(k):k;
-      add(makeSentence(["It","is",show+"."],"现在是"+z+"。"));
-      return;
-    }
-    if(SUBJECT.has(k)){
-      const show=k==="pe"?"PE":capWord(k);
-      add(makeSentence(["I","like",show+"."],"我喜欢"+z+"。"));
-      add(makeSentence(["This","is",show+"."],"这是"+z+"。"));
-      return;
-    }
-    if(PLURAL.has(k)){
-      add(makeSentence(["These","are",k+"."],"这些是"+z+"。"));
-      add(makeSentence(["I","like",k+"."],"我喜欢"+z+"。"));
-      add(makeSentence(["Look","at","the",k+"."],"看看这些"+z+"。"));
-      return;
-    }
-    if(UNCOUNT.has(k)){
-      if(!nounOk(w.zh)) return;
-      add(makeSentence(["This","is",k+"."],"这是"+z+"。"));
-      add(makeSentence(["I","like",k+"."],"我喜欢"+z+"。"));
-      add(makeSentence(["Look","at","the",k+"."],"看看这个"+z+"。"));
-      return;
-    }
-    if(!isNoun(w)) return;
-    const a=art(k);
-    add(makeSentence(["This","is",a,k+"."],"这是"+z+"。"));
-    add(makeSentence(["It","is",a,k+"."],"它是"+z+"。"));
-    add(makeSentence(["I","see",a,k+"."],"我看见"+z+"。"));
-    add(makeSentence(["I","have",a,k+"."],"我有"+z+"。"));
-    add(makeSentence(["Look","at","the",k+"."],"看看这个"+z+"。"));
-    owns.forEach(p=>add(makeSentence(["This","is",p[0],k+"."],"这是"+p[1]+z+"。")));
-  });
-  return out;
-}
-function tagWord(book,unit,w){ return {en:w.en,zh:w.zh,bookId:book.id,unitId:unit.id}; }
-let speakAudio=null;
 function markSpeak(on){
-  const b=$("#say");
-  if(b) b.classList.toggle("on", !!on);
+  const b=$("#say"); if(b) b.classList.toggle("on", !!on);
   if(on){ const note=$("#speakNote"); if(note) note.textContent=""; }
 }
 function showSpeakHelp(){
   const note=$("#speakNote");
-  if(!note) return;
-  note.textContent="没读出来。请把媒体音量开大。戴着蓝牙耳机时，音量键调的是耳机的音量。";
+  if(note) note.textContent="没读出来。请把媒体音量开大。戴着蓝牙耳机时，音量键调的是耳机音量。";
 }
 function speakWithBrowser(text){
   const synth=window.speechSynthesis;
@@ -248,20 +245,17 @@ function speakWithBrowser(text){
   const u=new SpeechSynthesisUtterance(String(text));
   window.speechUtterance=u;
   u.lang="en-US"; u.rate=0.82;
-  u.onerror=(ev)=>{ const reason=ev&&ev.error; if(reason==="interrupted"||reason==="canceled"||reason==="not-allowed") return; showSpeakHelp(); };
   u.onstart=()=>markSpeak(true);
   u.onend=()=>markSpeak(false);
-  try{
-    if(synth.speaking||synth.pending) synth.cancel();
-    synth.resume(); synth.speak(u);
-  }catch(e){ showSpeakHelp(); }
+  u.onerror=(ev)=>{ const reason=ev&&ev.error; if(reason==="interrupted"||reason==="canceled"||reason==="not-allowed") return; showSpeakHelp(); };
+  try{ if(synth.speaking||synth.pending) synth.cancel(); synth.resume(); synth.speak(u); }
+  catch(e){ showSpeakHelp(); }
 }
 function speak(text){
   const line=String(text||"").replace(/[.?!]+$/,"").trim();
   if(!line) return;
   if(window.speechSynthesis) window.speechSynthesis.cancel();
   if(speakAudio){ speakAudio.pause(); speakAudio.src=""; speakAudio=null; }
-  // 用普通音频播放，安卓蓝牙耳机走的是媒体音量，浏览器自带朗读经常不进耳机。
   const audio=new Audio("https://dict.youdao.com/dictvoice?audio="+encodeURIComponent(line)+"&type=2");
   speakAudio=audio;
   let fell=false;
@@ -272,493 +266,341 @@ function speak(text){
   const played=audio.play();
   if(played&&played.catch) played.catch(fallback);
 }
-function bindSay(text){
-  const b=$("#say");
-  if(b) b.onclick=()=>speak(text);
-  const w=$("#word");
-  if(w) w.onclick=()=>speak(text);
-}
-let audioCtx;
-function ding(ok){
-  try{
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx) return;
-    audioCtx=audioCtx||new Ctx();
-    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.type="sine"; o.frequency.value=ok?740:220; g.gain.value=0.04;
-    o.connect(g); g.connect(audioCtx.destination); o.start();
-    if(ok) o.frequency.linearRampToValueAtTime(1180, audioCtx.currentTime+0.12);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.22);
-    o.stop(audioCtx.currentTime+0.24);
-  }catch(e){}
-}
-function ids(w){ return {bid:w.bookId||session.book.id, uid:w.unitId||session.unit.id}; }
 function markOk(w){
-  const {bid,uid}=ids(w), k=wkey(bid,uid,w.en);
-  const s=state.known[k]||{ok:0,bad:0,seen:0};
-  const first=s.ok<1; s.ok+=1; state.known[k]=s;
+  const k=wkey(w.en), s=state.known[k]||{ok:0,bad:0,seen:0};
+  const first=s.ok<1; s.ok+=1; s.seen+=1; state.known[k]=s;
   state.streak=(state.streak||0)+1;
-  state.coins+=first?2:1;
-  if(state.streak%5===0) state.coins+=3;
+  let gain=first?3:1;
+  if(session&&session.spell&&first) gain=4;
+  if(session&&session.combo>=3) gain+=2;
+  if(state.streak%5===0) gain+=3;
+  state.coins+=gain;
   if(first) state.today.n+=1;
   save();
+  return gain;
 }
 function markBad(w){
-  const {bid,uid}=ids(w), k=wkey(bid,uid,w.en);
-  const s=state.known[k]||{ok:0,bad:0,seen:0};
-  s.bad+=1; state.known[k]=s; state.streak=0; save();
+  const k=wkey(w.en), s=state.known[k]||{ok:0,bad:0,seen:0};
+  s.bad+=1; s.seen+=1; state.known[k]=s;
+  state.streak=0; save();
 }
-function markSeen(w){
-  const {bid,uid}=ids(w), k=wkey(bid,uid,w.en);
-  const s=state.known[k]||{ok:0,bad:0,seen:0};
-  s.seen+=1; state.known[k]=s; save();
+function pickWords(n, spellOnly){
+  const u=currentUnit(); if(!u) return [];
+  const pool=u.words.filter(w=>!spellOnly||canSpell(w.en));
+  const key=state.last?state.last.book+"|"+state.last.unit+(spellOnly?"|spell":""):"";
+  const byEn=new Map(pool.map(w=>[w.en.toLowerCase(), w]));
+  state.queue=state.queue||{};
+  let q=state.queue[key];
+  const stale=!q||!q.length||q.some(en=>!byEn.has(en));
+  if(stale){
+    const fresh=shuffle(pool.filter(w=>stat(w.en).ok<1)).map(w=>w.en.toLowerCase());
+    const review=shuffle(pool.filter(w=>stat(w.en).ok>=1)).map(w=>w.en.toLowerCase());
+    q=fresh.concat(review);
+  }
+  const picked=[];
+  while(picked.length<n&&q.length){
+    const w=byEn.get(q.shift());
+    if(w) picked.push(w);
+  }
+  if(picked.length<n){
+    const used=new Set(picked.map(w=>w.en.toLowerCase()));
+    const more=shuffle(pool.filter(w=>!used.has(w.en.toLowerCase())));
+    while(picked.length<n&&more.length) picked.push(more.shift());
+    q=more.map(w=>w.en.toLowerCase());
+  }
+  if(key){ state.queue[key]=q; save(); }
+  return picked;
 }
-function render(html){ main.innerHTML=html; window.scrollTo(0,0); }
-function pool(){
-  const all=[];
-  books().forEach(b=>b.units.forEach(u=>u.words.forEach(w=>all.push(tagWord(b,u,w)))));
-  return all;
+function decoys(word){
+  const used=new Set([emoji(word.en)||("text:"+word.en.toLowerCase())]);
+  const all=currentUnit().words.filter(w=>w.en.toLowerCase()!==word.en.toLowerCase());
+  const pics=all.filter(w=>emoji(w.en));
+  const pool=shuffle(pics.length?pics:all);
+  const out=[];
+  pool.forEach(w=>{
+    if(out.length>=3) return;
+    const key=emoji(w.en)||("text:"+w.en.toLowerCase());
+    if(used.has(key)) return;
+    used.add(key); out.push(w);
+  });
+  if(out.length<3){
+    shuffle(all).forEach(w=>{
+      if(out.length>=3) return;
+      if(out.some(x=>x.en.toLowerCase()===w.en.toLowerCase())) return;
+      out.push(w);
+    });
+  }
+  return out;
 }
-function options(word, field){
-  const others=shuffle(pool().filter(w=>w[field]!==word[field]&&w.en!==word.en)).slice(0,3);
-  return shuffle([word,...others]);
+function tileFace(w, showWord){
+  const e=emoji(w.en);
+  if(!e) return `<span class="emo wordy">${esc(w.en)}</span>`;
+  return `<span class="emo">${e}</span>${showWord?`<span class="cap">${esc(w.en)}</span>`:""}`;
 }
-function pickSet(book,unit,n,spellOnly){
-  let words=unit.words.filter(w=>!spellOnly||canSpell(w.en));
-  const fresh=words.filter(w=>stat(book.id,unit.id,w.en).ok<1);
-  const src=fresh.length?fresh:words;
-  return src.slice(0,Math.min(n,src.length)).map(w=>tagWord(book,unit,w));
-}
-
-let session=null;
-
-function home(){
+function goMap(){
+  if(session&&session.timer){ clearTimeout(session.timer); session.timer=0; }
   session=null;
-  const last=state.last&&findBook(state.last.book);
-  const lastUnit=last&&findUnit(last,state.last.unit);
-  const cont=last&&lastUnit?`<button class="choice" id="continue"><div><b>继续 ${esc(last.name)}</b><small>${esc(lastUnit.name)} · 已认识 ${knownCount(last,lastUnit)} / ${lastUnit.words.length}</small></div><span class="go">玩</span></button>`:"";
-  const wrongN=wrongWords().length;
+  map();
+}
+function map(){
+  setStage("map");
+  const book=currentBook(), unit=currentUnit();
+  const pins=LANDS.map(L=>{
+    const open=unlocked(L.id);
+    return `<button type="button" class="pin p-${L.id}${open?"":" lock"}" data-land="${L.id}"><div class="blob">${L.ico}</div><b>${L.name}</b><span class="stars">${open?stars(L.id):"未开启"}</span></button>`;
+  }).join("");
+  const tools=book&&unit
+    ?`<button class="btn" id="unit">${esc(book.name)} · ${esc(unit.name)} · 已认识 ${unitKnown()}</button><button class="btn ghost" id="parent">家长</button>`
+    :`<button class="btn primary" id="easy">从三年级上册出发</button><button class="btn" id="pick">选课本</button>`;
   render(`
-    <section class="hero"><h1>选一个玩法，不只是认单词</h1><p>可以看图听读、选意思、听音、配对、拼写，也可以做整单元测试。认错的词会单独再练。</p></section>
-    <div class="stack">
-      <button class="btn primary" id="startEasy">从三年级上册开始</button>
-      ${cont}
-      <button class="choice" id="pickBook"><div><b>选课本和单元</b><small>进去之后再选玩法</small></div><span class="go">选</span></button>
-      <button class="choice" id="mix"><div><b>全部单元</b><small>把学过的册打乱，混合复习 8 个词</small></div><span class="go">练</span></button>
-      <button class="choice" id="wrong"><div><b>错题回收站</b><small>${wrongN?wrongN+" 个词还没认准":"还没有错过的词"}</small></div><span class="go">练</span></button>
-      <button class="choice" id="sentence"><div><b>句子城堡</b><small>用最近打开的单元来排，每轮换一批</small></div><span class="go">排</span></button>
-      <button class="btn ghost" id="parent">给家长：备份或清空进度</button>
-    </div>`);
-  $("#startEasy").onclick=()=>openBook("3a");
-  const c=$("#continue"); if(c) c.onclick=()=>openUnit(state.last.book,state.last.unit);
-  $("#pickBook").onclick=showBooks;
-  $("#mix").onclick=startMix;
-  $("#wrong").onclick=()=>startWrong(null,null);
-  $("#sentence").onclick=()=>startSentences();
-  $("#parent").onclick=showParent;
+    <div class="world">
+      <div class="ribbon">选择地图，开始冒险</div>
+      <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M24,18 C48,24 78,30 76,38 C74,50 28,52 30,62 C32,74 72,76 58,86" fill="none" stroke="#8a5a2b" stroke-width="1.1" stroke-dasharray="2 1.4" stroke-linecap="round"/></svg>
+      ${pins}
+      <div class="explorer at-${currentUnit()?heroAt():"forest"}">🧒</div>
+    </div>
+    <div class="map-tools">${tools}</div>`);
+  const easy=$("#easy"); if(easy) easy.onclick=()=>{ state.last={book:"3a",unit:"welcome"}; save(); map(); };
+  const pick=$("#pick"); if(pick) pick.onclick=showBooks;
+  const unitBtn=$("#unit"); if(unitBtn) unitBtn.onclick=showBooks;
+  const parent=$("#parent"); if(parent) parent.onclick=showParent;
+  main.querySelectorAll("[data-land]").forEach(btn=>{
+    btn.onclick=()=>{
+      const id=btn.dataset.land;
+      if(!currentUnit()) return showBooks();
+      if(!unlocked(id)){ btn.classList.add("shake"); setTimeout(()=>btn.classList.remove("shake"),350); return; }
+      startLand(id);
+    };
+  });
 }
 function showBooks(){
+  setStage("menu");
   const html=books().map(b=>{
-    const total=b.units.reduce((n,u)=>n+u.words.length,0);
-    const done=b.units.reduce((n,u)=>n+knownCount(b,u),0);
     const tag=b.advise?`<span class="mark">${esc(b.advise)}</span>`:"";
-    return `<button class="choice" data-id="${esc(b.id)}"><div><b>${esc(b.name)}${tag}</b><small>已认识 ${done} / ${total}</small></div><span class="go">进入</span></button>`;
+    return `<button class="choice" data-id="${esc(b.id)}"><div><b>${esc(b.name)}${tag}</b><small>${b.units.length} 个单元</small></div><span class="go">进入</span></button>`;
   }).join("");
-  render(`<div class="row" style="margin-bottom:12px"><button class="back" id="back">← 返回</button></div><h2>选一册书</h2><p class="sub">基础不稳就从三年级上册开始，不必先打开六年级。</p><div class="stack">${html}</div>`);
-  $("#back").onclick=home;
-  main.querySelectorAll("[data-id]").forEach(btn=>btn.onclick=()=>openBook(btn.dataset.id));
+  render(`<div class="row" style="margin-bottom:12px"><button type="button" class="back" id="back">← 地图</button></div><h2>选一册书</h2><p class="sub">基础不稳就从三年级上册开始。</p><div class="stack">${html}</div>`);
+  $("#back").onclick=map;
+  main.querySelectorAll("[data-id]").forEach(btn=>btn.onclick=()=>showUnits(btn.dataset.id));
 }
-function openBook(id){
-  const book=findBook(id); if(!book) return home();
+function showUnits(bid){
+  setStage("menu");
+  const book=findBook(bid); if(!book) return map();
   const html=book.units.map(u=>{
-    const done=knownCount(book,u), pct=Math.round(done/u.words.length*100);
-    return `<button class="choice" data-uid="${esc(u.id)}"><div style="flex:1"><b>${esc(u.name)}</b><small>${done} / ${u.words.length} 已认识</small><div class="bar"><span style="width:${pct}%"></span></div></div></button>`;
+    const done=u.words.filter(w=>(state.known[wkey(w.en,book.id,u.id)]||{}).ok>=1).length;
+    return `<button class="choice" data-uid="${esc(u.id)}"><div><b>${esc(u.name)}</b><small>已认识 ${done} / ${u.words.length}</small></div><span class="go">选</span></button>`;
   }).join("");
-  render(`<div class="row" style="margin-bottom:12px"><button class="back" id="back">← 课本</button></div><h2>${esc(book.name)}</h2><p class="sub">点进单元后，可以选择学习、认读、听音、配对、拼写或测试。</p><div class="stack">${html}</div>`);
+  render(`<div class="row" style="margin-bottom:12px"><button type="button" class="back" id="back">← 课本</button></div><h2>${esc(book.name)}</h2><div class="stack">${html}</div>`);
   $("#back").onclick=showBooks;
-  main.querySelectorAll("[data-uid]").forEach(btn=>btn.onclick=()=>openUnit(id,btn.dataset.uid));
+  main.querySelectorAll("[data-uid]").forEach(btn=>btn.onclick=()=>{
+    state.last={book:bid,unit:btn.dataset.uid}; save(); map();
+  });
 }
-function openUnit(bid,uid){
-  const book=findBook(bid), unit=findUnit(book,uid);
-  if(!unit) return home();
-  state.last={book:bid,unit:uid}; save();
-  const done=knownCount(book,unit);
-  const wrongN=wrongWords(book,unit).length;
-  const modes=[
-    ["learn","🌱","单词学习","看图片、听发音、看中文"],
-    ["read","🎯","单词认读","看英文，选中文"],
-    ["hear","👂","听音辨词","听发音，选单词"],
-    ["match","🧩","配对乐园","英文和中文配对"],
-    ["spell","🔤","单词拼写","看中文，拼出英文"],
-    ["sentence","🏰","句子城堡","每轮 10 句，排完可以换新的"],
-    ["test","📝","单元测试","认读、听音、拼写混在一起"],
-    ["wrong","🔁","错题复习", wrongN?`这个单元还有 ${wrongN} 个`:"这个单元还没有错词"]
-  ];
-  render(`
-    <div class="row" style="margin-bottom:12px"><button class="back" id="back">← 单元</button></div>
-    <h2>${esc(unit.name)}</h2>
-    <p class="sub">${esc(book.name)} · 已认识 ${done} / ${unit.words.length}</p>
-    <div class="bar"><span style="width:${Math.round(done/unit.words.length*100)}%"></span></div>
-    <div class="modes">${modes.map(m=>`<button class="mode" data-mode="${m[0]}"><span class="emoji">${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small></button>`).join("")}</div>`);
-  $("#back").onclick=()=>openBook(bid);
-  main.querySelectorAll("[data-mode]").forEach(btn=>btn.onclick=()=>startMode(book,unit,btn.dataset.mode));
-}
-function startMode(book,unit,mode){
-  if(mode==="sentence") return startSentences(book,unit);
-  if(mode==="wrong") return startWrong(book,unit);
-  if(mode==="test") return startTest(book,unit);
-  let words=pickSet(book,unit,mode==="match"?4:mode==="spell"?5:8,mode==="spell");
-  if(mode!=="learn") words=shuffle(words);
-  if(!words.length){
-    render(`<section class="panel"><h2>这个玩法暂时没有合适的词</h2><button class="btn primary" id="back">返回玩法</button></section>`);
-    $("#back").onclick=()=>openUnit(book.id,unit.id); return;
+function startLand(id){
+  if(!currentUnit()) return showBooks();
+  if(!unlocked(id)) return map();
+  let words, spell=false, soft=false;
+  if(id==="castle"){
+    words=pickWords(3,true);
+    if(words.length>=2) spell=true;
+    else { words=pickWords(4,false); soft=true; }
+  }else if(id==="chest"){
+    const known=currentUnit().words.filter(w=>stat(w.en).ok>=1);
+    words=shuffle(known.length>=2?known:currentUnit().words).slice(0,4);
+  }else words=pickWords(4,false);
+  if(words.length<2){
+    render(`<div class="row" style="margin-bottom:12px"><button type="button" class="back" id="back">← 地图</button></div><section class="panel"><h2>这个单元暂时玩不了这一关</h2><p class="sub">词太少，或还没有适合拼的词。先回森林认一认。</p><button class="btn primary" id="go">回到地图</button></section>`);
+    $("#back").onclick=map; $("#go").onclick=map; return;
   }
-  session={book,unit,mode,words,index:0,score:0,total:words.length,locked:false,picked:null,built:"",scope:"unit"};
-  showCurrent();
+  session={land:id,words,index:0,combo:0,hp:4,misses:0,locked:false,spell,soft,timer:0};
+  showQuestion();
 }
-function currentWord(){
-  if(session.mode==="test"){
-    const q=session.questions[session.index];
-    return q?q.word:null;
-  }
-  return session.words[session.index]||null;
+function showQuestion(){
+  if(!session) return map();
+  if(session.spell) return showSpell();
+  if(session.land!=="cave"&&session.index>=session.words.length) return finishLand();
+  if(session.land==="cave"&&session.hp<=0) return finishLand();
+  showFind();
 }
-function showCurrent(){
-  const map={learn:showLearn,read:showRead,hear:showHear,spell:showSpell,match:showMatch};
-  (map[session.mode]||showLearn)();
+function sceneDeco(land){
+  if(land==="forest") return `<div class="deco sun"></div><div class="deco cloud" style="left:16px;top:20px">☁️</div><div class="deco tree" style="left:4%;bottom:168px">🌲</div><div class="deco tree" style="right:6%;bottom:180px">🌳</div>`;
+  if(land==="ocean") return `<div class="deco bubble-deco" style="left:10%;top:18%">🫧</div><div class="deco bubble-deco" style="right:12%;top:30%">🫧</div><div class="deco bubble-deco" style="left:40%;top:12%">🐟</div>`;
+  if(land==="cave") return "";
+  if(land==="chest") return `<div class="deco" style="left:8%;top:16%;font-size:42px">✨</div><div class="deco" style="right:10%;top:20%;font-size:42px">💎</div>`;
+  return "";
 }
-function headBack(){
-  const label=session&&session.scope==="unit"?"← 玩法":"← 返回";
-  return `<div class="row" style="margin-bottom:12px"><button type="button" class="back" id="leave">${label}</button></div>`;
+function showFind(){
+  setStage(session.land);
+  const w=session.words[session.index%session.words.length];
+  const opts=shuffle([w,...decoys(w).slice(0,3)]);
+  const listen=session.land==="ocean"||session.land==="chest"||(session.land==="cave"&&session.index%2===1);
+  const showZh=!listen||session.misses>=1;
+  const title=session.land==="forest"?"点中这个宝物":session.land==="ocean"?"听到声音，点对的东西":session.land==="chest"?"答对，宝箱才会开":session.soft?"点中开门的宝物":"点对了就攻击怪兽";
+  const boss=session.land==="cave"?`<div class="monster">👾</div><div class="hp" style="position:absolute;top:12px;left:70px;right:16px;z-index:6"><span style="width:${session.hp/4*100}%"></span></div>`:"";
+  const door=session.soft?`<div class="door"></div>`:"";
+  render(`<div class="play ${session.land}">
+      <button type="button" class="float-back" id="leave">地图</button>
+      ${sceneDeco(session.land)}${boss}${door}
+      ${opts.map((o,i)=>`<button type="button" class="thing" style="left:${SPOTS[i].l};top:${SPOTS[i].t}" data-i="${i}">${tileFace(o, !listen)}</button>`).join("")}
+      <div class="bubble">
+        <p class="quest">${title}${session.land==="cave"&&session.combo>=2?" · 连击 "+session.combo:""}</p>
+        <button type="button" class="speak" id="say">🔊</button>
+        <p class="sub" id="speakNote" style="text-align:center"></p>
+        ${listen&&!showZh?"":`<button type="button" class="en" id="word">${esc(w.en)}</button>`}
+        ${showZh?`<div class="zh" id="hint">${esc(w.zh)}</div>`:`<div class="zh" id="hint"></div>`}
+        <div class="feedback" id="fb"></div>
+      </div>
+    </div>`);
+  $("#leave").onclick=goMap;
+  const say=()=>speak(w.en);
+  $("#say").onclick=say;
+  const wordBtn=$("#word"); if(wordBtn) wordBtn.onclick=say;
+  say();
+  main.querySelectorAll(".thing").forEach(btn=>btn.onclick=()=>chooseSpot(btn, opts[Number(btn.dataset.i)], w));
 }
-function goBack(){
-  if(session&&session.timer){ clearTimeout(session.timer); session.timer=0; }
-  const book=session&&session.book, unit=session&&session.unit;
-  if(session&&session.scope==="unit"&&book&&book.id&&unit&&unit.id){ openUnit(book.id, unit.id); return; }
-  home();
-}
-function bindLeave(){
-  const el=$("#leave");
-  if(el) el.onclick=function(ev){ ev.preventDefault(); goBack(); };
-}
-function showLearn(){
-  const w=currentWord();
-  if(!w) return finish("这组单词看完了", null, null);
-  markSeen(w);
-  const pic=emoji(w.en);
-  render(`${headBack()}
-    <p class="sub" style="text-align:center">单词学习 ${session.index+1} / ${session.words.length}</p>
-    <section class="panel">
-      <div class="pic">${pic||"🔊"}</div>
-      <button type="button" class="word" id="word">${esc(w.en)}</button>
-      <button type="button" class="speak" id="say">🔊</button>
-      <p class="sub" id="speakNote" style="text-align:center"></p>
-      <div class="zh">${esc(w.zh)}</div>
-      <p class="sub" style="text-align:center">点单词或喇叭听读音，再跟着读两遍。</p>
-      <button class="btn primary" id="next">${session.index+1>=session.words.length?"学完了":"下一个"}</button>
-    </section>`);
-  bindLeave();
-  bindSay(w.en);
-  speak(w.en);
-  $("#next").onclick=()=>{ session.index+=1; showLearn(); };
-}
-function showRead(){
-  const w=currentWord();
-  if(!w) return finish(session.mode==="test"?"单元测试完成":"认读完成", session.score, session.total||session.words.length);
-  const opts=options(w,"zh");
-  session.locked=false;
-  const title=session.mode==="test"?`单元测试 ${session.index+1} / ${session.questions.length}`:`单词认读 ${session.index+1} / ${session.words.length}`;
-  render(`${headBack()}<p class="sub" style="text-align:center">${title}</p>
-    <section class="panel">
-      <button type="button" class="word" id="word">${esc(w.en)}</button>
-      <button type="button" class="speak" id="say">🔊</button>
-      <p class="sub" id="speakNote" style="text-align:center"></p>
-      <p class="sub" style="text-align:center">它是什么意思？</p>
-      <div class="grid">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.zh)}</button>`).join("")}</div>
-      <div class="feedback" id="fb"></div>
-      <button class="btn primary" id="next" disabled>下一题</button>
-    </section>`);
-  bindLeave();
-  bindSay(w.en);
-  speak(w.en);
-  const buttons=[...main.querySelectorAll(".opt")];
-  buttons.forEach((btn,i)=>btn.onclick=()=>answerChoice(btn,opts[i],w,buttons,"zh"));
-  $("#next").onclick=nextQuestion;
-}
-function showHear(){
-  const w=currentWord();
-  if(!w) return finish("听音完成", session.score, session.total||session.words.length);
-  const opts=options(w,"en");
-  session.locked=false;
-  const title=session.mode==="test"?`单元测试 ${session.index+1} / ${session.questions.length}`:`听音辨词 ${session.index+1} / ${session.words.length}`;
-  render(`${headBack()}<p class="sub" style="text-align:center">${title}</p>
-    <section class="panel">
-      <div class="pic">👂</div>
-      <button type="button" class="speak" id="say">🔊</button>
-      <p class="sub" id="speakNote" style="text-align:center"></p>
-      <p class="sub" style="text-align:center">听一听，选出这个单词</p>
-      <div class="grid">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.en)}</button>`).join("")}</div>
-      <div class="feedback" id="fb"></div>
-      <button class="btn primary" id="next" disabled>下一题</button>
-    </section>`);
-  bindLeave();
-  bindSay(w.en);
-  speak(w.en);
-  const buttons=[...main.querySelectorAll(".opt")];
-  buttons.forEach((btn,i)=>btn.onclick=()=>answerChoice(btn,opts[i],w,buttons,"en"));
-  $("#next").onclick=nextQuestion;
-}
-function answerChoice(btn,chosen,word,buttons,field){
+function chooseSpot(btn, chosen, word){
   if(session.locked) return;
-  session.locked=true;
-  const ok=chosen.en===word.en;
+  const ok=chosen.en.toLowerCase()===word.en.toLowerCase();
   const fb=$("#fb");
-  if(ok){
-    btn.classList.add("good"); markOk(word); session.score=(session.score||0)+1;
-    fb.className="feedback good"; fb.textContent="对了"; ding(true);
-  }else{
+  if(!ok){
+    session.combo=0; session.misses+=1; markBad(word);
     btn.classList.add("bad");
-    buttons.forEach(b=>{ if(b.textContent===word[field]) b.classList.add("good"); });
-    markBad(word);
-    fb.className="feedback bad"; fb.textContent=field==="zh"?("意思是 "+word.zh):("这个词是 "+word.en); ding(false); speak(word.en);
+    fb.className="feedback bad";
+    fb.textContent="再听一次";
+    const hint=$("#hint"); if(hint) hint.textContent=word.zh;
+    if(!$("#word")){
+      const zh=hint;
+      if(zh) zh.insertAdjacentHTML("beforebegin", `<button type="button" class="en" id="word">${esc(word.en)}</button>`);
+      const wordBtn=$("#word"); if(wordBtn) wordBtn.onclick=()=>speak(word.en);
+    }
+    speak(word.en);
+    return;
   }
-  const next=$("#next"); next.disabled=false;
-  const last=session.mode==="test"?session.index+1>=session.questions.length:session.index+1>=session.words.length;
-  next.textContent=last?"看结果":"下一题";
-}
-function nextQuestion(){
-  session.index+=1;
-  if(session.mode==="test") return showTest();
-  showCurrent();
-}
-function showMatch(){
-  const words=session.words.slice(0,4);
-  session.words=words; session.picked=null; session.left=words.length*2;
-  const tiles=shuffle([...words.map(w=>({word:w,text:w.en,side:"en"})),...words.map(w=>({word:w,text:w.zh,side:"zh"}))]);
-  render(`${headBack()}<p class="sub" style="text-align:center">先点英文，再点中文</p>
-    <section class="panel"><div class="grid">${tiles.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t.text)}</button>`).join("")}</div><div class="feedback" id="fb"></div></section>`);
-  bindLeave();
-  const buttons=[...main.querySelectorAll(".tile")];
-  buttons.forEach((btn,i)=>btn.onclick=()=>pickTile(btn,tiles[i]));
-}
-function pickTile(btn,tile){
-  if(btn.classList.contains("done")) return;
-  if(!session.picked){ btn.classList.add("on"); session.picked={btn,tile}; if(tile.side==="en") speak(tile.word.en); return; }
-  if(session.picked.btn===btn){ btn.classList.remove("on"); session.picked=null; return; }
-  const a=session.picked; const fb=$("#fb");
-  const ok=a.tile.word.en===tile.word.en&&a.tile.side!==tile.side;
-  if(ok){
-    a.btn.classList.remove("on"); a.btn.classList.add("done"); btn.classList.add("done");
-    markOk(tile.word); session.score+=1; session.left-=2; session.picked=null;
-    fb.className="feedback good"; fb.textContent="配对成功"; ding(true);
-    if(session.left<=0) finish("配对完成", session.words.length, session.words.length);
-  }else{
-    a.btn.classList.remove("on"); markBad(a.tile.word); session.picked=null;
-    fb.className="feedback bad"; fb.textContent="不是这一对"; ding(false);
-  }
+  session.locked=true;
+  session.combo+=1;
+  btn.classList.add("good");
+  const gain=markOk(word);
+  const say=session.land==="cave"?"攻击！":session.land==="ocean"?"找到了":session.land==="chest"?"宝箱亮了":"收到宝物";
+  fb.className="feedback good";
+  fb.textContent=say+" +"+gain;
+  session.timer=setTimeout(()=>{
+    if(!session) return;
+    session.misses=0; session.locked=false;
+    if(session.land==="cave"){
+      session.hp-=1;
+      if(session.hp<=0) return finishLand();
+    }
+    session.index+=1;
+    showQuestion();
+  },700);
 }
 function showSpell(){
-  const w=currentWord();
-  if(!w) return finish("拼写完成", session.score, session.total||session.words.length);
-  session.built=""; session.spellWord=w;
+  setStage("castle");
+  const w=session.words[session.index];
+  if(!w) return finishLand();
+  session.built="";
   const letters=shuffle(w.en.toLowerCase().split(""));
-  const title=session.mode==="test"?`单元测试 ${session.index+1} / ${session.questions.length}`:`单词拼写 ${session.index+1} / ${session.words.length}`;
-  render(`${headBack()}<p class="sub" style="text-align:center">${title}</p>
-    <section class="panel">
-      <div class="pic">${emoji(w.en)||"🔤"}</div>
-      <div class="zh">${esc(w.zh)}</div>
-      <button type="button" class="speak" id="say">🔊</button>
-      <p class="sub" id="speakNote" style="text-align:center"></p>
-      <div class="slots">${w.en.split("").map(()=>`<div class="slot"></div>`).join("")}</div>
-      <div class="letters">${letters.map((ch,i)=>`<button class="letter" data-i="${i}">${esc(ch)}</button>`).join("")}</div>
-      <div class="feedback" id="fb"></div>
-      <div class="row"><button class="btn" id="reset">重拼</button><button class="btn primary" id="check">看一看</button></div>
-    </section>`);
-  bindLeave();
-  bindSay(w.en);
-  main.querySelectorAll(".letter").forEach(btn=>btn.onclick=()=>{
+  render(`<div class="play castle">
+      <button type="button" class="float-back" id="leave">地图</button>
+      <div class="door"></div>
+      <div class="bubble">
+        <p class="quest">把字母排好，大门才会开</p>
+        <div class="zh">${emoji(w.en)||"🔮"} ${esc(w.zh)}</div>
+        <button type="button" class="speak" id="say">🔊</button>
+        <p class="sub" id="speakNote" style="text-align:center"></p>
+        <div class="slots" id="built">${w.en.split("").map(()=>`<div class="slot"></div>`).join("")}</div>
+        <div class="letters" id="bank">${letters.map((ch,i)=>`<button type="button" class="letter" data-i="${i}">${esc(ch)}</button>`).join("")}</div>
+        <div class="feedback" id="fb"></div>
+        <div class="row"><button type="button" class="btn" id="reset">重排</button><button type="button" class="btn primary" id="check">开门</button></div>
+      </div>
+    </div>`);
+  $("#leave").onclick=goMap;
+  $("#say").onclick=()=>speak(w.en);
+  speak(w.en);
+  const paint=()=>{
+    [...main.querySelectorAll("#built .slot")].forEach((slot,i)=>{
+      slot.textContent=(session.built[i]||"").toUpperCase();
+      slot.classList.toggle("on", i<session.built.length);
+    });
+  };
+  main.querySelectorAll("#bank .letter").forEach(btn=>btn.onclick=()=>{
     if(btn.classList.contains("used")||session.built.length>=w.en.length) return;
-    btn.classList.add("used"); session.built+=btn.textContent; paintSlots();
+    btn.classList.add("used"); session.built+=btn.textContent; paint();
   });
   $("#reset").onclick=()=>showSpell();
-  $("#check").onclick=()=>checkSpell();
-}
-function paintSlots(){
-  [...main.querySelectorAll(".slot")].forEach((slot,i)=>{
-    slot.textContent=(session.built[i]||"").toUpperCase();
-    slot.classList.toggle("on", i<session.built.length);
-  });
-}
-function checkSpell(){
-  const w=session.spellWord, fb=$("#fb");
-  if(session.built.toLowerCase()===w.en.toLowerCase()){
-    fb.className="feedback good"; fb.textContent="拼对了"; ding(true); markOk(w); session.score=(session.score||0)+1;
-    setTimeout(()=>{ session.index+=1; session.mode==="test"?showTest():showSpell(); },600);
-  }else{
-    fb.className="feedback bad"; fb.textContent="正确是 "+w.en; ding(false); markBad(w); speak(w.en);
-    $("#check").textContent="下一题";
-    $("#check").onclick=()=>{ session.index+=1; session.mode==="test"?showTest():showSpell(); };
-  }
-}
-function startTest(book,unit){
-  const base=shuffle(unit.words).slice(0,Math.min(8,unit.words.length)).map(w=>tagWord(book,unit,w));
-  const questions=base.map((w,i)=>{
-    let type=i%2?"hear":"read";
-    if(i%4===3&&canSpell(w.en)) type="spell";
-    return {word:w,type};
-  });
-  session={book,unit,mode:"test",questions,words:[],index:0,score:0,locked:false,built:"",scope:"unit"};
-  showTest();
-}
-function showTest(){
-  const q=session.questions[session.index];
-  if(!q) return finish("单元测试完成", session.score, session.questions.length);
-  session.words=[q.word];
-  session.q=q;
-  if(q.type==="hear") showHear();
-  else if(q.type==="spell") showSpell();
-  else showRead();
-}
-function startMix(){
-  const words=shuffle(pool()).slice(0,8);
-  const questions=words.map((w,i)=>({word:w,type:i%2?"hear":"read"}));
-  const book=findBook(words[0].bookId), unit=findUnit(book,words[0].unitId);
-  session={book,unit,mode:"test",questions,words:[],index:0,score:0,locked:false,built:"",scope:"all"};
-  showTest();
-}
-function startWrong(book,unit){
-  const words=shuffle(wrongWords(book,unit)).slice(0,8);
-  const back=()=>book?openUnit(book.id,unit.id):home();
-  if(!words.length){
-    render(`<section class="panel"><h2>还没有要再练的词</h2><p class="sub">先去认读或听音。选错的词会来到这里。</p><button class="btn primary" id="back">返回</button></section>`);
-    $("#back").onclick=back; return;
-  }
-  session={book:book||findBook(words[0].bookId),unit:unit||findUnit(findBook(words[0].bookId),words[0].unitId),mode:"read",words,index:0,score:0,locked:false,scope:book?"unit":"wrong"};
-  showRead();
-}
-function startSentences(book,unit,replay){
-  let scope="unit";
-  if(!book||!book.id||!unit||!unit.id){
-    scope="home";
-    const last=state.last&&findBook(state.last.book);
-    book=last||null;
-    unit=last&&findUnit(last,state.last.unit);
-  }
-  if(!book||!unit){
-    render(`<div class="row" style="margin-bottom:12px"><button type="button" class="back" id="leave">← 返回</button></div>
-      <section class="panel"><h2>先选一个单元</h2><p class="sub">句子会用那个单元里的词。每一轮大约 10 句，排完可以再换一批。</p>
-      <button class="btn primary" id="pick">去选课本</button></section>`);
-    $("#leave").onclick=home;
-    $("#pick").onclick=showBooks;
-    return;
-  }
-  const all=unitSentences(unit);
-  const sameUnit=!!(session&&session.mode==="sentence"&&session.book&&session.unit&&session.book.id===book.id&&session.unit.id===unit.id);
-  const prev=sameUnit?session.played||[]:[];
-  const prevScope=replay&&sameUnit?session.scope:null;
-  const done=new Set(prev);
-  let rest=all.filter(s=>!done.has(s.answer));
-  if(!rest.length) rest=all.slice();
-  const batch=shuffle(rest).slice(0, rest.length<=12?rest.length:10);
-  const played=prev.concat(batch.map(s=>s.answer));
-  const more=new Set(played).size<all.length;
-  session={book,unit,mode:"sentence",words:batch,index:0,score:0,picked:[],scope:prevScope||scope,played:more?played:[],more,pool:all.length};
-  if(!all.length){
-    render(`${headBack()}<section class="panel"><h2>这个单元还排不出句子</h2>
-      <p class="sub">${esc(book.name)} · ${esc(unit.name)} 里大多是单个词，没有词组，也没有适合说「这是……」的实物。</p>
-      <button type="button" class="btn primary" id="back">返回玩法</button></section>`);
-    bindLeave();
-    $("#back").onclick=goBack;
-    return;
-  }
-  showSentence();
-}
-function showSentence(){
-  if(!session||session.mode!=="sentence") return;
-  const s=session.words[session.index];
-  if(!s) return finish("句子城堡通过了", session.score, session.words.length);
-  session.picked=[];
-  const parts=shuffle(s.parts.slice());
-  const poolNote=session.pool>session.words.length?` · 本单元共 ${session.pool} 句`:"";
-  render(`${headBack()}<p class="sub" style="text-align:center">${esc(session.book.name)} · ${esc(session.unit.name)} · 句子 ${session.index+1} / ${session.words.length}${poolNote}</p>
-    <section class="panel">
-      <div class="zh">${esc(s.zh)}</div>
-      <p class="sub" style="text-align:center">按顺序点单词。这些词来自这个单元。</p>
-      <div class="slots" id="built"></div>
-      <div class="letters" id="bank">${parts.map((p,i)=>`<button type="button" class="letter" data-i="${i}" style="width:auto;padding:0 12px">${esc(p)}</button>`).join("")}</div>
-      <div class="feedback" id="fb"></div>
-      <div class="row"><button type="button" class="btn" id="reset">重排</button><button type="button" class="btn primary" id="check">看一看</button></div>
-    </section>`);
-  bindLeave();
-  main.querySelectorAll("#bank .letter").forEach(btn=>btn.onclick=()=>{
-    if(btn.disabled) return; btn.disabled=true; btn.classList.add("used");
-    session.picked.push(btn.textContent);
-    $("#built").innerHTML=session.picked.map(x=>`<span class="slot on">${esc(x)}</span>`).join("");
-  });
-  $("#reset").onclick=()=>showSentence();
   $("#check").onclick=()=>{
-    const fb=$("#fb"), ans=session.picked.join(" ");
-    if(ans===s.answer){ fb.className="feedback good"; fb.textContent="句子对了"; ding(true); state.coins+=2; session.score+=1; save();
-      session.timer=setTimeout(()=>{ if(!session||session.mode!=="sentence") return; session.index+=1; showSentence(); },700);
-    }else{ fb.className="feedback bad"; fb.textContent="可以参考："+s.answer; ding(false); }
+    const fb=$("#fb");
+    if(session.built.toLowerCase()===w.en.toLowerCase()){
+      session.combo+=1;
+      const gain=markOk(w);
+      fb.className="feedback good"; fb.textContent="大门开了 +"+gain;
+      session.timer=setTimeout(()=>{ if(!session) return; session.index+=1; showQuestion(); },700);
+    }else{
+      session.combo=0; markBad(w);
+      fb.className="feedback bad"; fb.textContent="这扇门的词是 "+w.en;
+      speak(w.en);
+      $("#check").textContent="下一扇";
+      $("#check").onclick=()=>{ session.index+=1; showQuestion(); };
+    }
   };
 }
-function finish(title, score, total){
-  const scoreText=total?`<p class="sub">${total} 题里对了 ${score} 题。</p>`:`<p class="sub">可以换个玩法，也可以再来一组。</p>`;
-  const moreLine=session.mode==="sentence"&&session.more?`<p class="sub">这个单元还有句子。再排一批，会换成本单元里没排过的。</p>`:"";
-  const again=session.mode==="sentence"?(session.more?"再排一批":"再排一次"):"再来一组";
-  render(`<section class="panel"><h2>${esc(title)}</h2>${scoreText}${moreLine}
-    <div class="stack"><button class="btn primary" id="again">${again}</button><button class="btn ghost" id="back">${session.scope==="unit"?"回到玩法":"回首页"}</button></div></section>`);
-  $("#again").onclick=()=>{
-    if(session.mode==="sentence") return startSentences(session.book,session.unit,true);
-    if(session.mode==="test"&&session.scope==="all") return startMix();
-    if(session.mode==="test") return startTest(session.book,session.unit);
-    if(session.scope==="wrong") return startWrong(null,null);
-    startMode(session.book,session.unit,session.mode);
-  };
-  $("#back").onclick=goBack;
+function finishLand(){
+  const land=session.land;
+  const bonus=land==="cave"||land==="chest"?8:5;
+  state.coins+=bonus;
+  const key=state.last.book+"|"+state.last.unit;
+  state.clears[key]=state.clears[key]||{};
+  state.clears[key][land]=(state.clears[key][land]||0)+1;
+  save();
+  setStage(land);
+  const title={forest:"森林宝物收好了",ocean:"上岸了",castle:"城堡大门打开了",cave:"怪兽倒下了",chest:"密室宝箱打开了"}[land];
+  const face={forest:"🎁",ocean:"🐚",castle:"🏰",cave:"💥",chest:"💎"}[land];
+  render(`<div class="play ${land}"><div class="monster">${face}</div><div class="bubble"><h2>${title}</h2>
+    <p class="sub">得到 ${bonus} 个金币。这个单元已经认识 ${unitKnown()} 个词。地图上的星星会亮起来。</p>
+    <div class="stack"><button class="btn primary" id="again">再玩一次</button><button class="btn" id="back">回到地图</button></div></div></div>`);
+  $("#again").onclick=()=>startLand(land);
+  $("#back").onclick=goMap;
 }
 function showParent(){
-  render(`<div class="row" style="margin-bottom:12px"><button class="back" id="back">← 返回</button></div>
+  setStage("menu");
+  render(`<div class="row" style="margin-bottom:12px"><button type="button" class="back" id="back">← 地图</button></div>
     <section class="panel"><h2>给家长</h2>
-      <div class="note">建议从三年级上册的「单词学习」开始，再玩认读和听音。拼写和句子可以后玩。清空只影响现在这台设备上的这个浏览器。</div>
+      <div class="note">建议从三年级上册的单词森林开始。海洋、城堡和怪兽洞会在学会一些词之后自己打开。清空只影响现在这台设备上的这个浏览器。</div>
       <div class="stack">
         <button class="btn primary" id="exp">导出进度</button>
         <button class="btn" id="imp">导入进度</button>
-        <button class="btn ghost" id="clear">一键清空学习进度</button>
+        <button class="btn ghost" id="clear">一键清空冒险进度</button>
       </div>
       <input id="file" class="hide" type="file" accept="application/json">
     </section>`);
-  $("#back").onclick=home;
-  $("#exp").onclick=exportProgress;
+  $("#back").onclick=map;
+  $("#exp").onclick=()=>{
+    const blob=new Blob([JSON.stringify(state)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="英语冒险岛-进度.json"; a.click(); URL.revokeObjectURL(a.href);
+  };
   $("#imp").onclick=()=>$("#file").click();
-  $("#file").onchange=importProgress;
+  $("#file").onchange=(e)=>{
+    const file=e.target.files&&e.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const data=JSON.parse(reader.result);
+        if(!data||!data.known) throw new Error("bad");
+        state=Object.assign(freshState(), data);
+        if(!state.today||state.today.date!==todayStr()) state.today={date:todayStr(),n:0};
+        save(); map();
+      }catch(err){ alert("这个文件不是冒险进度。"); }
+    };
+    reader.readAsText(file);
+  };
   $("#clear").onclick=()=>{
-    if(!confirm("清空后，这台设备上的金币、连续答对和已认识的词都会没有。确定吗？")) return;
-    state=freshState(); save(); home();
+    if(!confirm("清空后，这台设备上的金币、关卡和已认识的词都会没有。确定吗？")) return;
+    state=freshState(); save(); map();
   };
-}
-function exportProgress(){
-  const blob=new Blob([JSON.stringify(state)],{type:"application/json"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="英语冒险岛-进度.json"; a.click(); URL.revokeObjectURL(a.href);
-}
-function importProgress(e){
-  const file=e.target.files&&e.target.files[0]; if(!file) return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const data=JSON.parse(reader.result);
-      if(!data||!data.known) throw new Error("bad");
-      state=Object.assign(freshState(),data);
-      if(!state.today||state.today.date!==todayStr()) state.today={date:todayStr(),n:0};
-      save(); alert("进度已导回来。"); home();
-    }catch(err){ alert("这个文件不是进度备份。"); }
-  };
-  reader.readAsText(file);
 }
 if(!books().length){
   main.innerHTML=`<section class="panel"><h2>词库没有加载</h2><p class="sub">请确认 words.js 和 index.html 在同一个文件夹。</p></section>`;
-}else{ paintStats(); home(); }
+}else{ paintStats(); map(); }
 if(window.speechSynthesis){
   window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
   window.speechSynthesis.getVoices();
